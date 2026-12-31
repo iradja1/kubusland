@@ -1885,15 +1885,18 @@ lava:{t:'Lava springen',k:1.4,help:'Tik om te springen als het blok voor je is!'
 brush:{t:'Botten zoeken',help:'Veeg het zand weg met je vinger. Wie zit eronder?',rw:{gold:2},make(L){
   const A=['sheep','cow','fox','camel','bunny','turtle','penguin','crab','chicken','bear','pig','bat'],N={sheep:'schaap',cow:'koe',fox:'vos',camel:'kameel',bunny:'konijn',turtle:'schildpad',penguin:'pinguïn',crab:'krab',chicken:'kip',bear:'ijsbeer',pig:'varken',bat:'vleermuis'};
   const G={score:0,max:4+Math.floor(L/2),time:0,t:0,snd:0},C=13,R=13,s=25;
-  const nieuw=()=>{G.k=pick(A.filter(a=>a!==G.k));G.g=Array(C*R).fill(1);G.q=0;G.opt=[G.k,...A.filter(a=>a!==G.k).sort(()=>Math.random()-.5).slice(0,XL>5?3:2)].sort(()=>Math.random()-.5);G.w=0;G.q='Veeg het zand weg!';G.drempel=.5+XL*.025;};nieuw();
-  G.step=dt=>{G.t+=dt;G.snd-=dt;if(!G.q&&G.g.filter(v=>!v).length>C*R*(G.drempel||.62)){G.q=1;G.q='Wie is dit? '+G.opt.map(k=>N[k]).join(', of ')+'?';ding(5);}if(G.w>0&&(G.w-=dt)<=0)nieuw();};
-  G.drag=(x,y)=>{if(G.q||y>430)return;for(let j=0;j<R;j++)for(let i=0;i<C;i++){const a=17+i*s+12,b=90+j*s+12;if(G.g[j*C+i]&&Math.hypot(a-x,b-y)<50-XL*2.2){G.g[j*C+i]=0;if(Math.random()<.4)boom(a,b,['#e2b365','#d09f50'],2,.5);if(G.snd<0){beep(1200+Math.random()*500,.03,'sawtooth',.012);G.snd=.05;}}}};
-  G.tap=(x,y)=>{if(!G.q){G.drag(x,y);return;}if(G.w>0||y<435)return;const k=G.opt[clamp(Math.floor(x/(GW/G.opt.length)),0,G.opt.length-1)];if(k===G.k){good(G,180,240);pop(180,150,'Een '+N[k]+'!','#ffe14d',34);zeg('Ja! Een '+N[k]);G.w=1.6;}else{oops(G,x,440,'Kijk goed!');zeg('Dat is een '+N[k]);}};
-  G.hint=()=>{if(G.q)return G.w>0?null:{x:(G.opt.indexOf(G.k)+.5)*GW/G.opt.length,y:490};let b=null,bd=1e9;G.g.forEach((v,i)=>{if(v){const x=17+(i%C)*s+12,y=90+Math.floor(i/C)*s+12,d=Math.hypot(x-(G.hx||180),y-(G.hy||100));if(d<bd){bd=d;b={x,y,drag:1};}}});if(b){G.hx=b.x;G.hy=b.y;}return b;};
+  const nieuw=()=>{G.k=pick(A.filter(a=>a!==G.k));G.g=Array(C*R).fill(1);G.q=0;G.opt=[G.k,...A.filter(a=>a!==G.k).sort(()=>Math.random()-.5).slice(0,XL>5?3:2)].sort(()=>Math.random()-.5);G.w=0;G.ask=0;G.q='Veeg het zand weg!';G.drempel=.55+XL*.025;
+    /* welke vakjes liggen over de botten? die moeten vooral open */
+    const bc=bot(G.k),pd=bc.getContext('2d').getImageData(0,0,bc.width,bc.height).data;G.m=[];
+    for(let jj=0;jj<R;jj++)for(let ii=0;ii<C;ii++){let hit=0;for(let dy=3;dy<s;dy+=6)for(let dx=3;dx<s;dx+=6){const px=Math.floor((17+ii*s+dx-(180-bc.width*4.8))/9.6),py=Math.floor((90+jj*s+dy-(392-bc.height*9.6))/9.6);if(px>=0&&py>=0&&px<bc.width&&py<bc.height&&pd[(py*bc.width+px)*4+3]>40)hit=1;}if(hit)G.m.push(jj*C+ii);}};nieuw();
+  G.step=dt=>{G.t+=dt;G.snd-=dt;if(!G.ask&&G.m.filter(i=>!G.g[i]).length>=G.m.length*G.drempel){G.ask=1;G.q='Wie is dit? '+G.opt.map(k=>N[k]).join(', of ')+'?';ding(5);}if(G.w>0&&(G.w-=dt)<=0)nieuw();};
+  G.drag=(x,y)=>{if(G.ask||y>430)return;for(let j=0;j<R;j++)for(let i=0;i<C;i++){const a=17+i*s+12,b=90+j*s+12;if(G.g[j*C+i]&&Math.hypot(a-x,b-y)<50-XL*2.2){G.g[j*C+i]=0;if(Math.random()<.4)boom(a,b,['#e2b365','#d09f50'],2,.5);if(G.snd<0){beep(1200+Math.random()*500,.03,'sawtooth',.012);G.snd=.05;}}}};
+  G.tap=(x,y)=>{if(!G.ask){G.drag(x,y);return;}if(G.w>0||y<435)return;const k=G.opt[clamp(Math.floor(x/(GW/G.opt.length)),0,G.opt.length-1)];if(k===G.k){good(G,180,240);pop(180,150,'Een '+N[k]+'!','#ffe14d',34);zeg('Ja! Een '+N[k]);G.w=1.6;}else{oops(G,x,440,'Kijk goed!');zeg('Dat is een '+N[k]);}};
+  G.hint=()=>{if(G.ask)return G.w>0?null:{x:(G.opt.indexOf(G.k)+.5)*GW/G.opt.length,y:490};let b=null,bd=1e9;G.g.forEach((v,i)=>{if(v&&G.m.includes(i)){const x=17+(i%C)*s+12,y=90+Math.floor(i/C)*s+12,d=Math.hypot(x-(G.hx||180),y-(G.hy||100));if(d<bd){bd=d;b={x,y,drag:1};}}});if(b){G.hx=b.x;G.hy=b.y;}return b;};
   G.draw=()=>{fill('g4',0,0,GW,GH);box(11,84,338,337,'#5a3b20');box(17,90,325,325,'#7a5a36');fill('dirt',17,90,325,325,50);box(17,90,325,325,'rgba(40,20,0,.35)');
     const c=G.w>0?mobSprite(G.k,Math.floor(G.t*6)%4):bot(G.k);sp(c,180,392,9.6);
     G.g.forEach((v,i)=>{if(v){const x=17+(i%C)*s,y=90+Math.floor(i/C)*s;gx.drawImage(tx('g4'),(i*3)%9,(i*5)%9,6,6,x,y,s,s);if(i>=C&&!G.g[i-C])box(x,y,s,4,'rgba(255,240,190,.6)');if(i+C<C*R&&!G.g[i+C])box(x,y+s-4,s,4,'rgba(90,50,10,.45)');}});
-    if(G.q){const ow=GW/G.opt.length;G.opt.forEach((k,i)=>{box(i*ow+5,434,ow-10,116,'#111');box(i*ow+9,438,ow-18,108,'#dfe9f2');sp(mobSprite(k,0),(i+.5)*ow,540,ow/40);});txt('Wie is dit?',180,64,30,'#ffe14d');}else{it('stick',300,490,60);txt('Veeg!',150,500,34);}};
+    if(G.ask){const ow=GW/G.opt.length;G.opt.forEach((k,i)=>{box(i*ow+5,434,ow-10,116,'#111');box(i*ow+9,438,ow-18,108,'#dfe9f2');sp(mobSprite(k,0),(i+.5)*ow,540,ow/40);});txt('Wie is dit?',180,64,30,'#ffe14d');}else{it('stick',300,490,60);txt('Veeg!',150,500,34);}};
   return G;}},
 
 snake:{t:'Letterslang',help:'Schuif de slang naar de letters. Maak het woord!',rw:{emerald:1},make(L){
