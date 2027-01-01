@@ -145,7 +145,7 @@ img.sp{object-fit:contain;width:36px;height:36px}
     <div id="saves" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"></div>
     <button class="mc blue" id="setBtn" style="padding:10px 16px;font-size:15px">⚙️ Instellingen</button>
     <div id="sync">💾 Je spel wordt op dit apparaat bewaard</div>
-    <div id="versie" style="position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;color:#fff;opacity:.85;text-shadow:1px 1px 0 #000">v0.0.18</div>
+    <div id="versie" style="position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;color:#fff;opacity:.85;text-shadow:1px 1px 0 #000">v0.0.19</div>
   </div>
   <div id="toast"></div>
 </div>
@@ -841,7 +841,7 @@ const newWorld=()=>({v:14,gr:1,praat:1,updated:0,zone:0,tool:0,inv:{},found:{},m
 function upgradeSave(old,i){
   if(!old||old.deleted) return newWorld();
   if(old.v===14){const n=Object.assign(newWorld(),old);if(n.day)n.day.w=n.day.w.filter(w=>w.t!=='play'||SPOTS[w.g]);if(!old.ls)Object.entries(old.best||{}).forEach(([g,b])=>n.ls[g]={1:b});
-    if(!old.gr)verhuisDeco(n);n.deco=n.deco.filter(d=>{const hit=!'.,p'.includes(ZONES[d.z].map[d.y]?.[d.x]||'#')||Object.values(SPOTS).some(s=>s[0]===d.z&&s[1]===d.x&&s[2]===d.y);if(hit)n.bought[d.k]=(n.bought[d.k]||0)+1;return !hit;});return n;}
+    if(!old.gr)verhuisDeco(n);n.deco=n.deco.filter(d=>{const hit=!'.,p'.includes(ZONES[d.z].map[d.y]?.[d.x]||'#')||Object.values(SPOTS).some(s=>s[0]===d.z&&s[1]===d.x&&s[2]===d.y);if(hit)n.bought[d.k]=(n.bought[d.k]||0)+1;return !hit;});return naarGroep(n);}
   if(old.v===13){const n=Object.assign(newWorld(),old,{v:14}),i=MISSIONS.findIndex(m=>m.g==='catch');if(n.m>=i)n.m++;Object.values(n.npcs).forEach(p=>{if(p.job&&!p.job.end)p.job=null;});['bo','bas','finn','zora','vera','mo','sami','ida'].forEach(c=>{if(!MISSIONS.some((m,i)=>m.ch===c&&i>=n.m))n.friends.push(c);});return n;}
   try{localStorage.setItem(SAVE_PREFIX+i+'_oud',JSON.stringify(old));}catch(e){}
   const w=newWorld(),o=old.inv||old;
@@ -2285,8 +2285,12 @@ gcv.addEventListener('pointermove',e=>{const M=GM;if(!M||M.ph!=='play'||M.wait>0
 /* ===== LEEFTIJD: elk jaar een eigen stap. Zit in de save van de speler ===== */
 let leesAls=0;   // even kijken of spelen als een jongere leeftijd (Verhalenboek)
 const lft=()=>leesAls||S&&S.age||5;
-const LEEFT=[3,4,5,6,7,8,9,10,11,12,13,16,18];
-const ltxt=a=>!a?'?':a>=18?'18+':a>=16?'16+':a>=13?'13+':a+' jaar';
+/* het spel begint bij 5. Leeftijden waarbij niks verandert zitten samen in een groep; het getal is de leeftijd waarmee het spel rekent */
+const LEEFT=[5,6,8,10,13,16,18],LKORT={5:'5',6:'6',8:'7-8',10:'9-11',13:'12+',16:'16+',18:'18+'};
+const lGroep=a=>a<6?5:a<7?6:a<9?8:a<12?10:a<16?13:a<18?16:18;
+/* oude spellen: leeftijd naar de groep, en de sterren en records gaan mee */
+const naarGroep=n=>{const a=n.age,b=a&&lGroep(a);if(!a||a===b)return n;const van=a===5?'':a<12?'@'+a:'',naar=b===5?'':'@'+b;if(a<12)['ls','hs'].forEach(v=>{const o=n[v];if(!o)return;Object.keys(o).forEach(k=>{const m=/^([a-z]+\d?)(@\d+)?(#?)$/.exec(k);if(m&&(m[2]||'')===van){const k2=m[1]+naar+m[3];if(!(k2 in o))o[k2]=o[k];}});});n.age=b;return n;};
+const ltxt=a=>!a?'?':LKORT[lGroep(a)]+(a<12?' jaar':'');
 /* 0 = kleuter, 1 = 6-8, 2 = 9-11, 3 = 12-17, 4 = volwassen */
 /* naar PEGI. 12: grote verhalen, zwarte humor, een beetje ondeugend. 16: drank (herberg) en volwassen zorgen. 18 (groot18): zelf flirten, trouwen en een gezin */
 const rijp=()=>lft()>=12,rijp16=()=>lft()>=16;
@@ -2849,7 +2853,7 @@ function zetSpelers(){
 const schoon=t=>t.replace(/[<>&"'`]/g,'').trim().slice(0,12);
 /* nieuw avontuur of wijzigen: naam, leeftijd en poppetje */
 function naamMenu(i,inGame){
-  sfx.pop();const d=inGame?S:readLocal(i),be=d&&!d.deleted?d:null,b=BASIS[i],o={name:be&&be.name||(WEB&&!be?'':SLOTS[i].name),age:be&&be.age||0,praat:be&&be.praat===0?0:1,uit:{...(be&&be.uit||{skin:b.skin,hair:b.hair,hs:b.long?'lang':'',eye:'#3a4fb0',bril:'',shirt:b.shirt,pants:b.pants,pat:''})}};
+  sfx.pop();const d=inGame?S:readLocal(i),be=d&&!d.deleted?d:null,b=BASIS[i],o={name:be&&be.name||(WEB&&!be?'':SLOTS[i].name),age:be&&be.age?lGroep(be.age):0,praat:be&&be.praat===0?0:1,uit:{...(be&&be.uit||{skin:b.skin,hair:b.hair,hs:b.long?'lang':'',eye:'#3a4fb0',bril:'',shirt:b.shirt,pants:b.pants,pat:''})}};
   if(/^Speler \d$/.test(o.name))o.name='';let tab=0;
   const teken=()=>{
     const body=showWin(be?'✏️ Aanpassen':'🙂 Nieuw avontuur');if(inGame)terug(ikMenu);
@@ -2857,7 +2861,7 @@ function naamMenu(i,inGame){
     body.append(el(`<div class="card" style="display:flex;align-items:center;justify-content:center;gap:16px;flex:none"><span class="face big2">${pic(personSprite('maak',P,0))}</span><span class="face big2">${pic(personSprite('maak',P,0,1))}</span></div>`));
     const inp=el(`<input maxlength="12" placeholder="Jouw naam" autocomplete="off" aria-label="Jouw naam">`);inp.value=o.name;inp.oninput=()=>o.name=inp.value;body.append(inp);
     const t=el('<div class="tabs" style="padding:0;flex:none"></div>');['🎂 Leeftijd','😀 Hoofd','👕 Shirt'].forEach((l,j)=>t.append(btn(l,j===tab?'green nospk':'nospk',()=>{tab=j;sfx.pop();teken();})));body.append(t);
-    if(tab===0){body.append(el(`<div class="card" style="text-align:center;font-size:15px">${o.age>=12?o.age>=18?'18+: alles, en je kunt zelf flirten, trouwen en een gezin beginnen.':o.age>=16?'16+: zwarte humor, volwassen zorgen en bier in de herberg.':'12+: grote verhalen, ruzies en zwarte humor.':'Hoe oud ben jij? De spelletjes passen zich aan.'}</div>`));const g=el('<div class="slots" style="grid-template-columns:repeat(5,1fr)"></div>');const oud=be&&be.age||0;LEEFT.forEach(a=>{const dicht=a<oud,b=el(`<button class="slot" style="min-height:50px;font-size:18px;${o.age===a?'background:#d89216':dicht?'opacity:.45':''}">${dicht?'🔒 ':''}${a>=13?a+'+':a}</button>`);b.onclick=()=>{if(dicht&&oud>=18){sfx.no();toast('Vanaf 18+ kun je niet meer terug. Jongere versies speel je in je Verhalenboek.');return;}if(dicht&&!o.los){houVast('🎂 Leeftijd herstellen','Terug naar een jongere leeftijd kan eigenlijk niet. Staat hij per ongeluk te hoog? Dan kun je het hier herstellen.','Herstellen',()=>{o.los=1;o.age=a;teken();},teken);return;}o.age=a;ding(4);teken();};g.append(b);});body.append(g);
+    if(tab===0){body.append(el(`<div class="card" style="text-align:center;font-size:15px">${o.age>=12?o.age>=18?'18+: alles, en je kunt zelf flirten, trouwen en een gezin beginnen.':o.age>=16?'16+: zwarte humor, volwassen zorgen en bier in de herberg.':'12+: grote verhalen, ruzies en zwarte humor.':'Hoe oud ben jij? De spelletjes passen zich aan.'}</div>`));const g=el('<div class="slots" style="grid-template-columns:repeat(4,1fr)"></div>');const oud=be&&be.age?lGroep(be.age):0;LEEFT.forEach(a=>{const dicht=a<oud,b=el(`<button class="slot" style="min-height:50px;font-size:18px;${o.age===a?'background:#d89216':dicht?'opacity:.45':''}">${dicht?'🔒 ':''}${LKORT[a]}</button>`);b.onclick=()=>{if(dicht&&oud>=18){sfx.no();toast('Vanaf 18+ kun je niet meer terug. Jongere versies speel je in je Verhalenboek.');return;}if(dicht&&!o.los){houVast('🎂 Leeftijd herstellen','Terug naar een jongere leeftijd kan eigenlijk niet. Staat hij per ongeluk te hoog? Dan kun je het hier herstellen.','Herstellen',()=>{o.los=1;o.age=a;teken();},teken);return;}o.age=a;ding(4);teken();};g.append(b);});body.append(g);
       if(o.age){const h=o.pin!==undefined?o.pin:be&&be.pin,ac_=o.pin?o.acc:be&&be.acc,r=el(`<div class="${h?'two':''}" style="${h?'':'display:grid'}"></div>`);body.append(el(`<div class="card" style="font-size:14px">🔒 ${h?`Je code staat aan.${ac_?` Gaat vanzelf open bij ${schoon(ac_.n)}.`:''}`:'Met een code kan niemand je spel openen of weggooien.'}</div>`),r);r.append(btn(h?'🔒 Andere code':'🔒 Code instellen','big nospk',()=>pinMaak((p,w)=>{o.pin=pinHash(p,i);o.acc=w;teken();})));if(h)r.append(btn('🔓 Zonder code','big nospk',()=>{o.pin='';o.acc=null;teken();}));}
       if(be&&be.age&&o.age&&lk('',be.age)!==lk('',o.age))body.append(el('<div class="card" style="background:#a8761e">Jouw dorp en spullen blijven. De spelletjes worden anders, met nieuwe sterren om te halen!</div>'));}
     const kl=(titel,veld,L)=>{body.append(el(`<div class="card" style="padding:4px 8px">${titel}</div>`));const r=el('<div class="kleurtjes"></div>');L.forEach(c=>{const b=el(`<button style="background:${c}" class="${o.uit[veld]===c?'on':''}" aria-label="kleur"></button>`);b.onclick=()=>{o.uit[veld]=c;sfx.pop();teken();};r.append(b);});body.append(r);},
@@ -4764,8 +4768,8 @@ function scoreBoard(inGame){
 }
 /* verhalenboek: per wereld een lijst met titels, tik om te lezen of te spelen */
 function verhalenBoek(){
-  if(!vbA||vbA>S.age||!S.age)vbA=S.age;const body=showWin('📖 Verhalenboek');terug(goalMenu);const J=LEEFT.filter(a=>a<=S.age);
-  if(J.length>1){const g=el('<div class="kleurtjes"></div>');J.forEach(a=>{const b=el(`<button class="mc nospk" style="width:auto;min-width:38px;height:34px;padding:0 5px;font-size:13px;${a===vbA?'background:#d89216':''}">${a>=13?a+'+':a}</button>`);b.onclick=()=>{vbA=a;sfx.pop();verhalenBoek();};g.append(b);});body.append(el('<div class="card" style="font-size:12px">🎂 Lees alles terug, ook de versie van een jongere leeftijd:</div>'),g);}
+  if(!vbA||vbA>S.age||!S.age||!LEEFT.includes(vbA))vbA=S.age;const body=showWin('📖 Verhalenboek');terug(goalMenu);const J=LEEFT.filter(a=>a<=S.age);
+  if(J.length>1){const g=el('<div class="kleurtjes"></div>');J.forEach(a=>{const b=el(`<button class="mc nospk" style="width:auto;min-width:38px;height:34px;padding:0 5px;font-size:13px;${a===vbA?'background:#d89216':''}">${LKORT[a]}</button>`);b.onclick=()=>{vbA=a;sfx.pop();verhalenBoek();};g.append(b);});body.append(el('<div class="card" style="font-size:12px">🎂 Lees alles terug, ook de versie van een jongere leeftijd:</div>'),g);}
   const W=[0,1,2,3,4,5].filter(z=>MISSIONS.some((M,i)=>M.z===z&&i<=S.m));if(!W.includes(vbZ))vbZ=0;const t=miniG(6);W.forEach(z=>t.append(mini(['Weide','Bos','Strand','Grot','Woestijn','Sneeuw'][z],z===vbZ?'groen':'',()=>{vbZ=z;verhalenBoek();},{pic:I('c'+z)})));body.append(t);
   alsLeeftijd(vbA,()=>{const g=el('<div class="regels"></div>'),a=vbA,rij=(ic,titel,wie,tx,knop)=>{const b=el(`<button class="regel nospk"><span>${ic}</span>${titel}</button>`);b.onclick=()=>{sfx.pop();const q=showWin('📖 '+titel);terug(verhalenBoek);q.append(el(`<div class="card" style="font-size:17px;line-height:1.45"><span class="face big2" style="float:left;margin-right:10px">${pic(wie==='krak'?krakSprite(0,'ok'):personSprite(wie,NPCS[wie],0))}</span>${tx}</div>`));if(knop)q.append(knop());q.append(btn('⬅ Terug','big',verhalenBoek));};g.append(b);};
     rij('📖','Het begin',STORY[vbZ][0],storyT(vbZ));
@@ -5016,7 +5020,7 @@ JEUGD[31]='Zora heeft veel te veel ballonnen opgelaten. Knal ze uit de lucht. Kl
 GRAP18L.balloon=[`Goedkoper dan een therapeut, en je mag er met pijlen op schieten.`,`Hoe ouder de jarige, hoe meer ballonnen. Oma kan er inmiddels aan opstijgen.`,`Op één ballon staat "Je ex". Neem gerust de tijd om te richten.`];
 
 /* vanaf 12 jaar: rustiger. Meer hartjes, een minder steile ladder, en na een mislukte ronde wordt het vanzelf iets makkelijker */
-Object.assign(LVR,{12:[2,7],13:[2.3,7.5],18:[2.3,7.5]});
+Object.assign(LVR,{12:[2,7],13:[2.3,7.5],16:[2.3,7.5],18:[2.3,7.5]});
 Object.assign(LEVEN,{stack:12,catch:15,bees:18,fish:13,cart:10,snake:22,lava:14,slide:11,stuiter:9,memory:10,woord:8,balloon:0,jump:7,grill:5,chop:6,mine:5,brush:5,hoeden:5,shop:9,runes:6,pop:7,pattern:6,snow:6,schrijf:6,hamer:6,kook:7,weg:6,ritme:8,bubbel:7});
 
 /* ===== KRIJTBORD-AANVAL (18+): Space Invaders in krijt. Bovenaan staat het begin van een grap, de clou komt als je het bord leeg hebt ===== */
@@ -7245,6 +7249,9 @@ verfMenu=function(){
 /* meubels: na "Maken" komt er nog een vraag */
 {const oud=meubKoop;meubKoop=function(k){oud(k);const b=[...$('menuBody').querySelectorAll('button.big.green')].find(b=>b.textContent.includes('Maken en neerzetten'));if(!b)return;const doe=b.onclick,ks=kostVan(MEUB[k][1]);b.firstChild&&(b.lastChild.nodeType===3?b.lastChild.textContent='🔨 Dit maken':b.textContent='🔨 Dit maken');
   b.onclick=()=>{sfx.pop();zekerWeten(MEUB[k][0],el(`<div class="card huge" style="text-align:center">${pic(knip(meubSprite(k)))}</div>`),ks,()=>doe.call(b),()=>meubKoop(k));};};}
+
+/* versies voor onder de 5 bestaan niet meer */
+for(const g in ALT)ALT[g]=ALT[g].filter(v=>v.max>=5).map(v=>v.min<5?{...v,min:5}:v);
 
 /* ===== Startscherm en knoppen ===== */
 let delAsk=null,syncing=false;
