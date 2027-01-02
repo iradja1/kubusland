@@ -145,7 +145,7 @@ img.sp{object-fit:contain;width:36px;height:36px}
     <div id="saves" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px"></div>
     <button class="mc blue" id="setBtn" style="padding:10px 16px;font-size:15px">⚙️ Instellingen</button>
     <div id="sync">💾 Je spel wordt op dit apparaat bewaard</div>
-    <div id="versie" style="position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;color:#fff;opacity:.85;text-shadow:1px 1px 0 #000">v0.0.19</div>
+    <div id="versie" style="position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;color:#fff;opacity:.85;text-shadow:1px 1px 0 #000">v0.0.20</div>
   </div>
   <div id="toast"></div>
 </div>
@@ -382,7 +382,7 @@ const MISSIONS=[
  tame(0,'pig',3,'bas','Geef het varkentje tarwe. Dan wordt hij jouw vriendje!'),craft(0,'bread',1,'Bak een brood','bas','Mmm, vers brood! Dat kun jij bakken.'),spot(0,'shop','Speel: Dierenpicknick','bas','De dieren gaan picknicken! Help je mee met tellen?'),
  chest(0,'count',4,9,'bo'),build(0,'altar0','Bouw het groene altaar','bo','Een altaar lokt Krak naar ons toe!'),boss(0,'bo'),
 
- get(1,'apple',3,'Pluk 3 appels','bo','Ik heb honger! Pluk jij wat appels?'),build(1,'house_finn','Bouw een huis voor Finn','bo','Finn slaapt nog in een boom. Bouw een huis voor hem!'),spot(1,'chop','Speel: Boom hakken','finn','Wie hakt het snelst? Pas op voor de takken!'),
+ get(1,'apple',3,'Pluk 3 appels','bo','Ik heb honger! Pluk jij wat appels?'),build(1,'house_finn','Bouw een huis voor Finn','bo','Finn slaapt nog in een boom. Bouw een huis voor hem!'),spot(1,'chop','Speel: Slingeren','finn','Slinger jij met mij mee door het bos? Laat op tijd los!'),
  tool(1,2,'finn','Een stenen houweel is sterker. Maak er een!'),get(1,'coal',2,'Hak 2 kool','finn','Zie je die zwarte stippen? Dat is kool.'),craft(1,'torch',3,'Maak fakkels','finn','Het is donker hier. Maak fakkels!'),
  lost(1,3,'Zoek 3 verdwaalde kippen','finn','O nee, drie kippen zijn verdwaald! Tik ze aan.'),spot(1,'bees','Speel: Bijtje vlieg','finn','Vlieg met de bij langs alle bloemen!'),build(1,'bridge1','Repareer de brug','finn','Krak heeft de brug gesloopt. Maak jij een nieuwe?'),
  tame(1,'fox',2,'finn','Een vosje! Hij is dol op bessen.'),build(1,'house_zora','Bouw een huis voor Zora','finn','Tovenaar Zora wil hier wonen. Bouw haar huis!'),spot(1,'runes','Speel: Toverkring','zora','Dank je! Onthoud jij de toverkleuren?'),
@@ -698,7 +698,7 @@ function spotSprite(id){const bord=id==='schrijf'&&typeof groot18==='function'&&
      catch(){tb(g,X+4,B-2,'log','log',6,0,12);tb(g,X-4,B-12,'leaf','leaf',22,12,10);[[0,24],[9,29],[14,20],[5,17]].forEach(([x,y])=>pr(g,X-2+x,B-y,3,3,'#e0342a'));bx(g,X-6,B,10,4,5,'#b98a4a');pr(g,X-4,B-8,6,3,'#e0342a');},
      jump(){[0,9,18].forEach(x=>tb(g,X-4+x,B,'log','log',3,2,14));pr(g,X-4,B-12,22,2,'#8a6a3c');pr(g,X-4,B-6,22,2,'#8a6a3c');tb(g,X+1,B-14,'hay','hay',12,7,8);},
      shop(){for(let y=0;y<4;y++)for(let x=0;x<7;x++)pr(g,X-6+x*4,B-15+y*4,4,4,(x+y)%2?'#f7f2ea':'#e8584a');bx(g,X+6,B-3,11,5,6,'#c08a4e');pr(g,X+7,B-20,1,8,'#8a5a2e');pr(g,X+15,B-20,1,8,'#8a5a2e');pr(g,X+7,B-21,9,2,'#8a5a2e');it8(g,'apple',X-6,B-14);it8(g,'cake',X-2,B-23);},
-     chop(){tb(g,X,B,'logtop','log',14,9,8);pr(g,X+8,B-28,2,16,'#b9864c');bx(g,X+2,B-22,7,2,5,'#c9c9d0');},
+     chop(){tb(g,X+12,B,'log','log',6,4,34);tb(g,X-6,B-30,'leafdark','leafdark',26,8,8);pr(g,X,B-31,2,24,'#8fbf5a');pr(g,X+1,B-25,1,2,'#5a8a34');pr(g,X+1,B-17,1,2,'#5a8a34');pr(g,X-2,B-9,6,3,'#b9864c');},
      bees(){tb(g,X-1,B,'hay','plank_oak',16,10,13);pr(g,X+3,B-6,9,2,'#3a2a14');pr(g,X-1,B-10,16,1,'#d99a22');g.drawImage(mobSprite('bee',0),X-5,B-44,18,22);},
      runes(){[['#ff5b5b',-5,0],['#ffd23f',11,0],['#59d96b',-3,-15],['#4aa8ff',10,-15]].forEach(([c,x,y])=>{pr(g,X+x+3,B+y-5,3,5,'#efe6d0');bx(g,X+x,B+y-5,9,4,4,c);pr(g,X+x+2,B+y-12,2,1,'#fff');});},
      balloon(){pr(g,X+6,B-14,2,14,'#8a6a3c');[['#ff5b5b',-3,-30],['#4aa8ff',6,-36],['#ffd23f',13,-28]].forEach(([c,x,y],i)=>{bx(g,X+x-1,B+y+9,8,2,8,c);pr(g,X+x+3,B+y+9,1,14,'#eee');});tb(g,X-1,B,'hay','hay',16,6,8);},
@@ -895,7 +895,8 @@ function add(k,n){S.inv[k]=inv(k)+n;S.found[k]=1;}
 const pay=c=>Object.entries(c).forEach(([k,n])=>S.inv[k]=inv(k)-n);
 const afford=c=>Object.entries(c).every(([k,n])=>inv(k)>=n);
 const costHTML=c=>Object.entries(c).map(([k,n])=>`<span class="cost${inv(k)<n?' miss':''}">${I(k)}${Math.min(inv(k),n)}/${n}</span>`).join('');
-const mission=()=>MISSIONS[S.m]||null;
+/* tussen de gewone missies door vraagt het dorp om hulp (x41.js). De nummers van de missies blijven daardoor gelijk, ook in oude saves */
+let klusNu=()=>null;const mission=()=>klusNu()||MISSIONS[S.m]||null;
 const built=id=>S.built[id]&&S.built[id]<=now();
 const hasType=t=>Object.keys(S.built).some(id=>built(id)&&SITES[id][0]===t);
 const spotOpen=g=>S.m>=(SPOTM[g]??0);
@@ -914,6 +915,7 @@ function progress(M){
 }
 function checkMission(){
   const M=mission();if(!M||progress(M)<needN(M))return;
+  if(M.klus){klusKlaar(M);return;}
   S.m++;S.prog=0;S.stars+=2;mobs=[];sfx.win();feest(M.type==='boss'?90:30);
   Object.keys(SPOTW).forEach(g=>{if(SPOTM[g]===S.m)setTimeout(()=>{if(S)toast(`🎮 Nieuw spelletje: ${SP(g).t}!`);},4500);});
   const op_=OPEN.find(o=>o[0]===S.m);if(op_&&(!op_[2]||vecht()))setTimeout(()=>{if(S){toast(op_[1]);geluid.munt();if(S.m===6)szZet();}},5200);
@@ -993,6 +995,7 @@ function howSite(id){
 function nextStep(){
   const M=mission();if(!M)return {};
   const rw=roadWait();if(rw)return {kind:'wait',road:rw,end:S.road[rw]};
+  if(M.type==='breng'||M.type==='bezorg')return klusStap(M);
   if(M.type==='get') return howItem(M.item);
   if(M.type==='tool') return howRecipe('pick'+(S.tool+1));
   if(M.type==='build') return howSite(M.id);
@@ -1000,7 +1003,7 @@ function nextStep(){
   if(S.zone!==M.z) return {kind:'map',zone:M.z};
   return {spot:{kind:'spot',g:M.g},work:{kind:'npc',id:M.npc},lost:{kind:'mob'},slime:{kind:'mob'},chest:{kind:'chest'},boss:{kind:'boss'},tame:{kind:'animal',a:M.a,item:ANIMALS[M.a]?.eat}}[M.type]||{};
 }
-const missionIcon=M=>M.type==='get'?I(M.item):M.type==='tool'?I('pick'+M.n):M.type==='build'?I(site(M.id).kit):pic(M.type==='spot'?spotSprite(M.g):M.type==='tame'?mobSprite(M.a):M.type==='boss'?krakSprite(0,'ok'):M.type==='slime'?mobSprite('slime'):M.type==='lost'?mobSprite(M.z===4?'sheep':'chicken'):M.type==='chest'?chestSprite():personSprite(M.npc,NPCS[M.npc],0));
+const missionIcon=M=>M.klus?klusIc(M):M.type==='get'?I(M.item):M.type==='tool'?I('pick'+M.n):M.type==='build'?I(site(M.id).kit):pic(M.type==='spot'?spotSprite(M.g):M.type==='tame'?mobSprite(M.a):M.type==='boss'?krakSprite(0,'ok'):M.type==='slime'?mobSprite('slime'):M.type==='lost'?mobSprite(M.z===4?'sheep':'chicken'):M.type==='chest'?chestSprite():personSprite(M.npc,NPCS[M.npc],0));
 const picU=new Map();
 function pic(c,cls=''){if(!picU.has(c))picU.set(c,c.toDataURL());return `<img class="i sp ${cls}" src="${picU.get(c)}">`;}
 let missHTML='';
@@ -1023,11 +1026,11 @@ function updateGuide(){
   const sk=[S.m,S.prog,guide.kind,guide.id||guide.g||guide.a||guide.zone||'',guide.item?inv(guide.item):''].join();if(sk!==stepKey)stepKey=sk;
   const H=helpOn();
   $('bookBtn').classList.toggle('point',H&&guide.kind==='craft');$('mapBtn').classList.toggle('point',H&&guide.kind==='map');
-  const M=mission(),h=M?`${guide.road?I('map'):missionIcon(M)}<span>${guide.road?'De weg naar '+ZONES[guide.road].n:mT(M)}</span><b>${guide.kind==='wait'?`<span class="cd" data-end="${guide.end}">⏳</span>`:(()=>{const gk=goalKit(),ms=gk&&firstMiss(gk);return ms?`${I(ms)}${inv(ms)}/${RECIPES[gk].cost[ms]}`:M.type==='tool'?'0/1':Math.min(progress(M),needN(M))+'/'+needN(M);})()}</b>`:`${I('target')}<span>Alles gehaald! Speel lekker verder.</span><b>🏆</b>`;
+  const M=mission(),h=M?`${guide.road?I('map'):missionIcon(M)}<span>${guide.road?'🔨 Help mee! De weg naar '+ZONES[guide.road].n:mT(M)}</span><b>${guide.kind==='wait'?`<span class="cd" data-end="${guide.end}">⏳</span>`:M.type==='breng'?brengT(M):(()=>{const gk=goalKit(),ms=gk&&firstMiss(gk);return ms?`${I(ms)}${inv(ms)}/${RECIPES[gk].cost[ms]}`:M.type==='tool'?'0/1':Math.min(progress(M),needN(M))+'/'+needN(M);})()}</b>`:`${I('target')}<span>Alles gehaald! Speel lekker verder.</span><b>🏆</b>`;
   if(h!==missHTML){$('mission').innerHTML=missHTML=h;tickCd();}
 }
 /* pratend hoofd onderin beeld */
-const WEGTXT='De weg naar de volgende wereld wordt nu gebouwd. Kijk op de klok hoe lang het nog duurt!';
+const WEGTXT='De weg naar de volgende wereld wordt nu gebouwd. Help jij mee? Dan is hij veel sneller klaar!';
 let talkT=null,talkSinds=0;
 function talk(who,line){
   const M=mission();if(!who&&!M)return;const own=!who;if(own&&roadWait()){who='bo';line=WEGTXT;}who=who||M.w||'bo';line=line||mL(M);
@@ -1138,7 +1141,7 @@ function draw(t,dt){
   if(M&&M.type==='chest'&&M.z===z)D(oy+M.y*16+15,()=>lg.drawImage(chestSprite(),ox+M.x*16-3,oy+M.y*16-9-Math.abs(Math.sin(t/260))*2));
   const mob=(k,a,mv,hop=0)=>{const [X,Y]=near16(a),fr=mv||'bat bee slime'.includes(k)?Math.floor(t/130)%4:(k==='bear'||k==='camel')?0:Math.floor(t/900+a.x)%2,fl=a.dir<0;const up=k==='bat'||k==='parrot'&&mv?10+Math.sin(t/200)*3:0;pr(lg,X+2,Y+13,12,2,'rgba(0,0,0,.2)');lg.save();lg.translate(X+8,0);if(fl)lg.scale(-1,1);const sc=a.s||1;lg.drawImage(a.vr?boerDier(k,a.vr.kl,fr):mobSprite(k,fr,a.w||''),-14*sc,Math.round(Y+14-32*sc-up-hop),28*sc,34*sc);lg.restore();};
   for(const k in animals){const a=animals[k];D(oy+a.y*16+14,()=>mob(k,a,a.mv,a.joy>now()?Math.abs(Math.sin(t/90))*8:0));}
-  mobs.forEach(m=>D(oy+m.y*16+14,()=>mob(m.kind,m,m.mv)));
+  mobs.forEach(m=>D(oy+m.y*16+14,()=>m.ding?dingTeken(m,ox,oy,t):mob(m.kind,m,m.mv)));
   kindTeken(D,t,lights);
   erf.forEach(a=>D(oy+a.y*16+15,()=>{const [X,Y]=near16(a),P_=a.t==='p'?npcP(a.id):kindP(a.k),s=a.t==='p'?1:kindMaat(a.k),c=personSprite(a.t==='p'?a.id:a.k.id,P_,a.mv?Math.floor(t/130)%4:0,a.up),hp=a.joy>now()?Math.abs(Math.sin(t/110))*6:0;pr(lg,X+3,Y+13,10,2,'rgba(0,0,0,.25)');lg.drawImage(c,X+8-c.width/2*s,Math.round(Y+15-(c.height-2)*s-hp),c.width*s,c.height*s);}));
   wild.forEach(a=>D(oy+a.y*16+14,()=>mob(a.k,a,a.mv,a.joy>now()?Math.abs(Math.sin(t/90))*8:0)));
@@ -1234,6 +1237,7 @@ function wander(a,dt,sp){
 function spawnMobs(){
   const M=mission();if(!M||M.z!==S.zone||(M.type!=='lost'&&M.type!=='slime')){mobs=[];return;}
   if(mobs.length||S.prog>=M.n)return;
+  if(M.ding){dingZet(M);return;}
   const D=Object.keys(flood(...pcell())).map(k=>k.split(',').map(Number)).filter(([x,y])=>y>0&&Math.hypot(x-player.x,y-player.y)<9);
   for(let i=S.prog;i<M.n;i++){const [x,y]=D.splice(Math.floor(Math.random()*D.length),1)[0];mobs.push({x,y,tx:x,ty:y,wait:Math.random()*2,dir:1,kind:M.type==='slime'?'slime':M.z===4?'sheep':'chicken'});}
 }
@@ -1253,7 +1257,7 @@ function update(dt){
     if(n.job&&n.job.end>now()){if(!moveTo(a,dt,1.8)&&(a.wait-=dt)<=0){if(a.p&&a.p.length)[a.tx,a.ty]=a.p.shift();else{const c=reach(nodeCells(S.zone,n.job.res));if(c.length){const p=c[Math.floor(Math.random()*c.length)],D=flood(Math.round(a.x),Math.round(a.y)),g=nearCell(D,p.x,p.y);let w=[],k=[g[0],g[1]];while(k){w.unshift(k);k=D[k+''];}w.shift();a.p=w;}a.wait=4;}}return;}
     wander(a,dt,1.2);
   });
-  Object.values(animals).forEach(a=>wander(a,dt,.9));mobs.forEach(m=>wander(m,dt,m.kind==='slime'?1:.7));
+  Object.values(animals).forEach(a=>wander(a,dt,.9));mobs.forEach(m=>m.ding||wander(m,dt,m.kind==='slime'?1:.7));
 }
 function burst(cx,cy,col,n=8){for(let i=0;i<n;i++)parts.push({x:cx,y:cy,vx:(Math.random()-.5)*3.4,vy:-Math.random()*3.4,l:.55,col});}
 function float(cx,cy,t,icon){floats.push({x:cx,y:cy,t,icon,l:1.5});}
@@ -1284,6 +1288,7 @@ cv.addEventListener('pointerup',e=>{
   if(player.act){if(tikActie(fx,fy))return;}
   /* wat de missie vraagt gaat voor, met een extra groot tikvlak */
   const mi=mobs.findIndex(m=>near(m,.2,1));
+  if(mi>=0&&mobs[mi].ding){const m=mobs[mi];walkTo(m.x,m.y,()=>dingPak(m));return;}
   if(mi>=0){const m=mobs.splice(mi,1)[0];S.prog++;ding(3+S.prog);burst(m.x+.5,m.y+.3,m.kind==='slime'?'#4fc7d6':'#fff',18);if(m.kind==='slime')add('slime',1);float(m.x+.5,m.y,`${S.prog}/${M.n}`);if(S.prog<=10)zeg(String(S.prog));save();updateGuide();return;}
   if(M&&M.type==='boss'&&M.z===z){const s=site('altar'+z),x=clamp(s.x,1.4,COLS-2.4);if(Math.abs(fx-x-.5)<1.8&&fy>s.y-3&&fy<s.y+1.2){startBoss(z);return;}}
   if(M&&M.type==='chest'&&M.z===z&&near(M,.3,.95)){walkTo(M.x,M.y,openPuzzle);return;}
@@ -1371,7 +1376,7 @@ function bookMenu(tab){
   else if(menuTab==='plan')planTab(body);
   else bagTab(body);
 }
-let craftSel=null,grid=[];
+let craftSel=null,craftNet='',grid=[];
 const canCraft=id=>{const r=RECIPES[id];return afford(r.cost)&&(!r.need||hasType(r.need));};
 let craftMan=false;   // heeft het kind zelf iets gekozen?
 function craftList(){
@@ -1389,6 +1394,7 @@ let craftKl=false;
 const herMaak=()=>bookMenu(RECIPES[craftSel]&&RECIPES[craftSel].kl?'kleer':'craft');
 function craftTab(body){
   if(hasType('bench')){const t=el('<div class="two" style="gap:4px;flex:none"></div>');[[0,'🧱 Spullen'],[1,vecht()?'🛡️ Wapens en kleren':'👕 Kleren']].forEach(([k,l])=>t.append(btn(l,'mt '+(!!k===craftKl?'green':''),()=>{sfx.pop();craftMan=false;craftSel=null;bookMenu(k?'kleer':'craft');})));body.append(t);}
+  if(craftNet){const id=craftNet,kd=RECIPES[id].kl,c=el(`<div class="card row" style="background:#4f7a4a">✔ ${I(id)} ${nm(id)} gemaakt!</div>`);craftNet='';body.append(c);if(kd)body.append(btn('👕 Aantrekken of geven','big gold',()=>{bagNieuw=id;rugzak(id.startsWith('p_')&&S.pets.length?'pet:'+(S.pet||S.pets[0]):'ik');}));else if(id.startsWith('k_'))body.append(btn('📍 Nu neerzetten','big gold',closeMenu));}
   const ids=craftList(),goal=craftKl?null:goalKit(),want=craftKl?null:(guide.kind==='craft'?guide.id:null)||goal;
   if(!ids.length&&craftKl){body.append(el('<div class="card">Hier maak je kleren en uitrusting. Verzamel eerst wol bij een schaap, of ijzer in de grot.</div>'));return;}
   if(!ids.length){body.append(el('<div class="card">Hak eerst hout uit een boom. Dan kun je hier dingen maken.</div>'));return;}
@@ -1429,8 +1435,7 @@ function craftTab(body){
     if(!full){sfx.no();toast('Tik eerst alle vakjes vol.');return;}
     S.rc[craftSel]=1;if(r.sec){pay(r.cost);S.cook[r.need]={id:craftSel,end:now()+r.sec*1000};sfx.build();grid=Array(9).fill(false);save();updateGuide();const id=craftSel;waitMenu(I(id),nm(id),now()+r.sec*1000,r.sec,{cook:r.need});return;}
     pay(r.cost);if(r.tool){S.tool=r.tool;S.found[craftSel]=1;}else add(craftSel,r.n);sfx.win();toast(`${I(craftSel)} ${nm(craftSel)} gemaakt!`);
-    grid=Array(9).fill(false);craftMan=false;save();updateGuide();
-    if(craftKl){const id=craftSel;bagNieuw=id;rugzak(id.startsWith('p_')&&S.pets.length?'pet:'+(S.pet||S.pets[0]):'ik');}else if(guide.kind==='craft')herMaak();else closeMenu();};
+    grid=Array(9).fill(false);craftNet=craftSel;{const g=craftKl?null:goalKit();if(g&&neededFor(craftSel,g))craftMan=false;else craftMan=true;}save();updateGuide();herMaak();};
   table.append(g3,el('<span style="font-size:30px;color:#333">➜</span>'),out);body.append(table);
   /* 3. wat heb je nodig */
   const voor=zoneSites(S.zone).filter(i=>!S.built[i]&&site(i).kit===craftSel);if(voor.length){const pb=btn(`📐 ${siteName(voor[0])}`,'big blue',()=>planMenu(voor[0]));pb.style.order=9;body.append(pb);}
@@ -1443,9 +1448,12 @@ function craftTab(body){
 
 function stepText(){
   const g=guide,i=k=>k?I(k):'';
-  return {cell:`Tik hierop: ${i(g.item)}`,busy:'Goed bezig!',animal:`Tik op ${g.a?pic(mobSprite(g.a)):''}`,craft:`Pak je boek ${I('book')} en maak ${i(g.item)}`,site:`Zet ${i(g.item)} op de witte plek`,wait:'Dit duurt even. Speel ondertussen een spelletje, dan gaat het sneller!',
+  return {cell:`Tik hierop: ${i(g.item)}`,busy:'Goed bezig!',animal:`Tik op ${g.a?pic(mobSprite(g.a)):''}`,craft:`Pak je boek ${I('book')} en maak ${i(g.item)}`,site:`Zet ${i(g.item)} op de witte plek`,wait:bouwWacht()?'Help mee bouwen. Dan gaat het sneller!':'Dit duurt even. Speel ondertussen een spelletje, dan gaat het sneller!',
     map:`Open de kaart ${I('map')} en ga op reis`,npc:'Tik op je vriend',mob:'Tik ze allemaal aan!',chest:`Tik op de kist ${pic(chestSprite())}`,spot:g.g?`Loop naar ${pic(spotSprite(g.g))}`:'',boss:`Tik op ${pic(krakSprite(0,'ok'))}`}[g.kind]||'Volg de gele pijl';
 }
+/* moet je wachten op de weg of op een gebouw? Dan kun je vanaf je missie meteen meehelpen */
+const bouwWacht=()=>{if(!S||guide.kind!=='wait')return null;const r=running().find(r=>r[2]===guide.end&&r[5]);return r&&(r[5].road||r[5].site||r[5].cook)?r:null;};
+function bouwHelp(){const r=bouwWacht();if(!r)return;const wk=r[5];openGame(wk.cook?'kook':wk.road?'weg':'hamer',{wk});}
 function goalMenu(){
   updateGuide();const M=mission(),body=showWin(I('target')+' Missie');
   body.append(el(`<div class="card row" style="flex-wrap:nowrap">${[0,1,2,3,4,5].map(i=>`<span style="${S.cr[i]?'':'filter:brightness(0);opacity:.35'}">${I('c'+i)}</span>`).join('')}</div>`));
@@ -1453,7 +1461,8 @@ function goalMenu(){
     body.append(el(`<div class="card"><div class="row" style="flex-wrap:nowrap;justify-content:flex-start">${npcPic(M.w||'bo')}<span style="font-size:16px">${guide.road?WEGTXT:mL(M)}</span></div></div>`));
     body.append(el(`<div class="card huge"><div class="row" style="font-size:18px">👉 ${stepText()}</div></div>`));
     if(!guide.road&&(M.type==='build'||M.type==='tool')){const id=M.type==='tool'?'pick'+M.n:site(M.id).kit;body.append(el(`<div class="card huge"><div class="row">${Object.entries(RECIPES[id].cost).map(([k,n])=>`<span style="text-align:center">${I(k)}<br>${Math.min(inv(k),n)}/${n}</span>`).join('<span class="arrow">+</span>')}<span class="arrow">➜</span>${I(id)}</div></div>`));if(M.type==='build')body.append(btn('📐 Bouwplan','big',()=>planMenu(M.id)));}
-    body.append(guide.kind==='wait'?btn('⏰ Kijk op de klok, of speel!','big gold',()=>{const r=running().find(r=>r[2]===guide.end&&r[5]);r?waitMenu(r[0],r[1],r[2],r[3],r[5]):clockMenu();}):btn(guide.kind==='map'?'➜ Breng me naar '+ZONES[guide.zone].n:guide.kind==='craft'?'➜ Naar mijn boek':'➜ Breng me erheen','big green',brengMe));
+    if(bouwWacht()){const r=bouwWacht();body.append(el(`<div class="card huge" style="text-align:center">${r[0]}<div style="font-size:17px">${r[1]}</div><div class="cd" data-end="${r[2]}" style="font-size:28px;color:#ffe14d"></div><div class="pb" data-end="${r[2]}" data-sec="${r[3]}"><i></i></div></div>`),btn('🔨 Help mee bouwen!','big gold pls',bouwHelp),el('<div class="card row">⭐⭐⭐ = meteen klaar!</div>'));tickCd();}
+    else body.append(guide.kind==='wait'?btn('⏰ Kijk op de klok, of speel!','big gold',()=>{const r=running().find(r=>r[2]===guide.end&&r[5]);r?waitMenu(r[0],r[1],r[2],r[3],r[5]):clockMenu();}):btn(guide.kind==='map'?'➜ Breng me naar '+ZONES[guide.zone].n:guide.kind==='craft'?'➜ Naar mijn boek':'➜ Breng me erheen','big green',brengMe));
   }else body.append(el('<div class="card row">🏆 Alle missies gehaald! Speel alle spelletjes nog eens.</div>'));
   body.append(el(`<div class="card row">⭐ ${purse()} sterren &nbsp; Missie ${Math.min(S.m+1,MISSIONS.length)} van ${MISSIONS.length}</div>`));if(S.m)body.append(btn('📖 Verhalenboek','big',verhalenBoek));
 }
@@ -1464,7 +1473,7 @@ function story(z){
 function showCrystal(z){
   const next=ZONES[z+1],body=showWin('✨ Kristal terug!');feest();
   body.append(el(`<div class="card huge" style="text-align:center"><div class="row"><span class="spin">${I('c'+z)}</span><span class="face big2">${pic(personSprite('hat'+slot,{...SLOTS[slot],wear:HATS[z]},0))}</span></div><div style="font-size:18px">${nm('c'+z)} en een nieuwe hoed!<br>${next?`De weg naar ${next.n} wordt gebouwd: <b class="cd" data-end="${S.road[z+1]||0}"></b>`:'Je hebt ze alle zes!'}</div></div>`));
-  body.append(el('<div class="card">Wat doe je met de hoed?</div>'),hoedKeus(HATS[z]));
+  body.append(el('<div class="card">Wat doe je met de hoed?</div>'),hoedKeus(HATS[z]));if(next&&S.road[z+1]>now())body.append(btn(`🔨 Help mee met de weg!`,'big gold pls',()=>{updateGuide();bouwHelp();}));
   body.append(btn('👍 Verder','big green',()=>{closeMenu();talk();}));say(next?`Je hebt het ${['groene','bruine','gele','paarse','rode','blauwe'][z]} kristal! De weg naar ${next.n} wordt nu gebouwd.`:'Je hebt alle kristallen! Bouw nu de Regenboogpoort.');
 }
 function showWinner(){
@@ -1580,7 +1589,7 @@ function bouwKlaar(wk,st){
   return end<=now()+500?`${naam} is klaar!`:`${naam}: nog ${ft(end-now())}`;
 }
 let waitSaid=0;
-function bubbleBuild(s){if(waitSaid++<3)setTimeout(()=>{if(S&&!GM)talk('bo',`Bouwen duurt even. Kijk op de klok! Speel een spelletje, dan gaat het sneller.`);},900);}
+function bubbleBuild(s){if(waitSaid++<3)setTimeout(()=>{if(S&&!GM)talk('bo',`Bouwen duurt even. Help jij mee? Dan gaat het sneller!`);},900);}
 /* elke dag: een cadeau en drie wensjes */
 function newDay(){
   const t=new Date().toDateString();if(S.day&&S.day.w)S.day.w=S.day.w.filter(w=>w.t!=='give'||w.done);if(S.day&&S.day.d===t)return;
@@ -1719,7 +1728,7 @@ const fill=(n,x,y,w,h,s=48)=>{const t=tx(n);if(EX&&x<=0&&x+w>=GW){const e=Math.c
 /* blok met bovenkant */
 const blok=(n,x,y,w,h=w,top)=>{const v=n.startsWith('leaf')?1:vaag(x+w/2);if(v<=0)return;const a_=gx.globalAlpha;gx.globalAlpha=a_*v;gx.drawImage(tx(n),Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));rbox(x,y,w,h,'rgba(0,0,20,.16)');gx.drawImage(tx(top||n),0,0,16,5,Math.round(x),Math.round(y-w*.28),Math.ceil(w),Math.ceil(w*.28));rbox(x,y-w*.28,w,2,'rgba(255,255,255,.3)');gx.globalAlpha=a_;};
 const boom=(x,y,c='#fff',n=12,v=1)=>{for(let i=0;i<n;i++)fx.push({x,y,vx:(Math.random()-.5)*320*v,vy:-Math.random()*300*v,l:.4+Math.random()*.4,c:Array.isArray(c)?pick(c):c,s:4+Math.random()*7});};
-const pop=(x,y,s,c='#fff',z=30)=>{for(let i=0;i<4;i++){const f=flo.find(f=>f.l>.35&&Math.abs(f.x-x)<(String(f.s).length*f.z+String(s).length*z)*.3&&Math.abs(f.y-y)<(f.z+z)*.42);if(!f)break;y=f.y-(f.z+z)*.46;}flo.push({x,y:y<24?y+150:y,s:String(s),c,z,l:1});};
+const pop=(x,y,s,c='#fff',z=30)=>{for(let i=0;i<4;i++){const f=flo.find(f=>f.l>.35&&Math.abs(f.x-x)<(String(f.s).length*f.z+String(s).length*z)*.3&&Math.abs(f.y-y)<(f.z+z)*.42);if(!f)break;y=f.y-(f.z+z)*.46;}const n=String(s).length,r=n<5||/^[+\d]/.test(s)?1:n<10?.62:n<18?.44:.34;if(r<1)flo=flo.filter(f=>!(f.r<1)||f.l>.6&&f.s!==String(s));flo.push({x,y:y<24?y+150:y,s:String(s),c,z,l:1,r});};
 const NOTES=[262,294,330,392,440,523,587,659,784,880,1047];
 const ding=(i=snd++)=>{const p=((i%14)+14)%14;beep(NOTES[p>7?14-p:p],.14,'triangle',.08);};
 const good=(G,x,y,n=1,c)=>{G.score+=n;G.combo=(G.combo||0)+1;const M_=GM;G.pts=(G.pts||0)+(n*10+Math.min(10,G.combo)*2)*XL*(M_&&M_.gek>0?2:1);if(G.combo%12===0&&M_&&M_.ph==='play'){M_.gek=7;pop(180,110,'Feest! Dubbele punten!','#ffe14d',30);ding(7);}raakGeluid(G);boom(x,y,c||['#ffe14d','#fff','#8dffb8'],14);pop(x,y-20,G.combo>2&&G.combo%3===0?pick(rijp()?HOERA18:['Super!','Wauw!','Top!']):'+'+n,'#ffe14d');};
@@ -1767,10 +1776,10 @@ catch:{t:'Fruit vangen',k:1.5,help:'Schuif de mand met je vinger. Vang het fruit
   return G;}},
 
 jump:{t:'Varken-race',k:1.6,help:'Tik om te springen!',rw:{wheat:3},make(L){
-  const G={score:0,max:12+L*2,time:50,y:0,v:0,j:0,o:[],n:1.2,t:0,d:0,slow:0},S0=135+L*18;
-  G.step=dt=>{G.t+=dt;const s=S0*(G.slow>0?.35:G.rk>0?1.7:1);if(G.rk>0){G.rk-=dt;G.y=Math.max(G.y,70);G.v=0;G.j=1;G.y+=(96-G.y)*Math.min(1,dt*6);if((G.rw=(G.rw||0)-dt)<=0){G.rw=.16;G.o.push({x:430,y:86+Math.sin(G.t*5)*14});}if(Math.random()<.7)fx.push({x:60,y:446-G.y-20+ri(-8,8),vx:-120,vy:ri(-20,20),l:.35,c:pick(['#ff8a1e','#ffe14d','#ff5a2a']),s:8});if(G.rk<=0){G.v=120;G.o=G.o.filter(o=>!o.f&&!o.b||o.x>260);}}G.slow-=dt;G.d+=s*dt;if(!(G.rk>0)){G.v-=1150*dt;G.y=Math.max(0,G.y+G.v*dt);}if(G.y===0){G.v=0;G.j=0;}
-    if((G.n-=dt*(s/S0))<=0){const f=Math.random()<.6;if(!f&&G.t>5&&!(G.rk>0)&&Math.random()<.34)G.o.push({x:620,y:74,rk:1});G.o.push({f,x:420});if(XL>4&&f&&Math.random()<.4)G.o.push({f:1,x:462});if(XL>2&&!f&&Math.random()<.5)G.o.push({b:1,x:520,y:96});if(f)[-46,0,46].forEach((dx,i)=>G.o.push({x:420+dx,y:i===1?118:92}));else [0,48].forEach(dx=>G.o.push({x:420+dx,y:26}));G.n=2.3-L*.16;}
-    G.o=G.o.filter(o=>{o.x-=s*dt;if(Math.abs(o.x-95)<(o.f?22:44)){if(o.rk){if(Math.abs(o.y-G.y-10)<66){G.rk=3;sfx.win();glij(200,900,.5,'triangle',.06);pop(180,180,'Raketvarken!','#ffe14d',38);return false;}return o.x>-40;}if(G.rk>0&&(o.f||o.b)){boom(o.x,400,'#ffd23f',8);return false;}if(o.f){if(G.y<34){if(!o.hit){o.hit=1;G.slow=.5;oops(G,120,360,'Boink!');boom(o.x,400,'#a8763c',10);}return false;}}else if(o.b){if(G.y>44){G.slow=.5;oops(G,120,330,'Pas op, vleermuis!');return false;}}else if(Math.abs(o.y-G.y-10)<62){good(G,o.x,420-o.y);return false;}}return o.x>-40;});};
+  const G={score:0,max:17+L*2.5,time:62,y:0,v:0,j:0,o:[],n:1.2,t:0,d:0,slow:0},S0=135+L*18+(lft()>=9?Math.max(0,XL-2)*9:0);
+  G.step=dt=>{G.t+=dt;const s=S0*(G.slow>0?.35:1);G.slow-=dt;G.d+=s*dt;G.v-=1150*dt;G.y=Math.max(0,G.y+G.v*dt);if(G.y===0){G.v=0;G.j=0;}
+    if((G.n-=dt*(s/S0))<=0){const f=Math.random()<.6;if(!f&&G.t>5&&Math.random()<.3)G.o.push({x:560,y:178,rk:1});G.o.push({f,x:420});if(XL>4&&f&&Math.random()<.4)G.o.push({f:1,x:462});if(XL>2&&!f&&Math.random()<.5)G.o.push({b:1,x:520,y:96});if(f)[-46,0,46].forEach((dx,i)=>G.o.push({x:420+dx,y:i===1?118:92}));else [0,48].forEach(dx=>G.o.push({x:420+dx,y:26}));G.n=(2.3-L*.16)*(lft()>=9&&XL>3?.88:1);}
+    G.o=G.o.filter(o=>{o.x-=s*dt;if(Math.abs(o.x-95)<(o.f?22:44)){if(o.rk){if(Math.abs(o.y-G.y-10)<48){G.pts=(G.pts||0)+Math.round(15*XL);ding(8);boom(o.x,420-o.y,'#ff9a3a',14);pop(150,200,'Wortel! Extra punten','#ffe14d',24);return false;}return o.x>-40;}if(o.f){if(G.y<34){if(!o.hit){o.hit=1;G.slow=.5;if(G.score>0){const w=Math.min(G.score,lft()<6?1:2);G.score-=w;for(let i=0;i<w;i++)fx.push({x:110,y:400,vx:-90-i*60,vy:-220,l:.8,c:'#ffd23f',s:12});oops(G,120,360,`Boink! −${w} tarwe`);}else oops(G,120,360,'Boink!');boom(o.x,400,'#a8763c',10);}return false;}}else if(o.b){if(G.y>44){G.slow=.5;oops(G,120,330,'Pas op, vleermuis!');return false;}}else if(Math.abs(o.y-G.y-10)<62){good(G,o.x,420-o.y);return false;}}return o.x>-40;});};
   G.tap=()=>{if(G.j<2){G.v=G.j?430:480;G.j++;beep(300+G.j*120,.1,'triangle',.06);boom(95,440,'#c9b28a',5,.5);}};
   G.hint=()=>{const f=G.o.find(o=>o.f&&o.x>95);return f&&f.x<95+S0*.42&&G.y<5?{x:180,y:300}:null;};G.rest=()=>({x:180,y:300});
   G.draw=()=>{lucht(G.t);for(let i=0,B=550+2*Math.ceil(EX/55)*55;i<B/110;i++){const x=((i*110-G.d*.3)%B+B)%B-100-Math.ceil(EX/55)*55;blok('leaf',x,330,80,70);blok('leaf',x+20,290,44,40);}for(let i=-1;i<9;i++){const x=i*48-(G.d%48);til('g0',x,440,48);til('dirt',x,488,48);til('dirt',x,536,48);}box(0,440,GW,3,'rgba(255,255,255,.25)');
@@ -1793,7 +1802,7 @@ shop:{t:'Dierenpicknick',k:1,help:'Hoeveel zie je er? Tik op het goede cijfer!',
     if(G.cnt>=0&&(G.cw-=dt)<=0){if(G.cnt<G.n){const [x,y]=pos(G.cnt);G.cnt++;ding(G.cnt);pop(x,y-10,G.cnt,'#ffe14d',44);G.cw=.55;}else if(G.cw<-1.2)G.cnt=-1;}};
   G.tap=(x,y)=>{if(G.done||y<446)return;const w=GW/G.o.length,i=clamp(Math.floor(x/w),0,G.o.length-1);
     if(G.o[i]===G.n){good(G,180,300);boom(180,200,'#ff7fae',18);pop(180,250,G.n+'!','#8dffb8',60);G.done=1.5;G.cnt=-1;zeg(G.op?`${G.n}! Goed zo!`:wd(G.n,G.k)+'!');}
-    else{oops(G,x,440,'Tel maar mee!');G.cnt=0;G.cw=.3;}};
+    else oops(G,x,440,pick(['Dat is het niet','Kijk nog eens goed','Nog een keer tellen']));};G.telmee=()=>{if(!G.done){G.cnt=0;G.cw=.3;}};
   G.hint=()=>G.done||G.t-G.at<.5?null:{x:(G.o.indexOf(G.n)+.5)*GW/G.o.length,y:490};
   G.draw=()=>{lucht(G.t);fill('g0',0,200,GW,90);picknick(0);
     sp(mobSprite(G.c,Math.abs(G.x-180)>8?Math.floor(G.t*8)%4:0),G.x,262,5,G.done&&G.done<.5);
@@ -1969,7 +1978,7 @@ lava:{t:'Lava springen',k:1.4,help:'Tik om te springen als het blok voor je is!'
 
 brush:{t:'Botten zoeken',help:'Veeg het zand weg met je vinger. Wie zit eronder?',rw:{gold:2},make(L){
   const A=['sheep','cow','fox','camel','bunny','turtle','penguin','crab','chicken','bear','pig','bat'],N={sheep:'schaap',cow:'koe',fox:'vos',camel:'kameel',bunny:'konijn',turtle:'schildpad',penguin:'pinguïn',crab:'krab',chicken:'kip',bear:'ijsbeer',pig:'varken',bat:'vleermuis'};
-  const G={score:0,max:4+Math.floor(L/2),time:0,t:0,snd:0},C=13,R=13,s=25;
+  const G={score:0,max:4+Math.floor(L/2),time:80,t:0,snd:0},C=13,R=13,s=25;
   const nieuw=()=>{G.k=pick(A.filter(a=>a!==G.k));G.g=Array(C*R).fill(1);G.q=0;G.opt=[G.k,...A.filter(a=>a!==G.k).sort(()=>Math.random()-.5).slice(0,XL>5?3:2)].sort(()=>Math.random()-.5);G.w=0;G.ask=0;G.q='Veeg het zand weg!';G.drempel=.55+XL*.025;
     /* welke vakjes liggen over de botten? die moeten vooral open */
     const bc=bot(G.k),pd=bc.getContext('2d').getImageData(0,0,bc.width,bc.height).data;G.m=[];
@@ -2070,7 +2079,7 @@ const BOSS=[
       if(m.k==='krak')sp(krakSprite(0,m.hit?'hit':'ok'),x,y+100-u*96+q*100,1.5);else sp(mobSprite(m.k,0),x,y+70-u*68+q*70,2.8);gx.restore();}blok('logtop',x-46,y,92,24,'logtop');});};
   return G;}},
 /* 2 Strand: kanon op je boot, schiet op Krak zijn vlot */
-{t:'Krak: Kanonnen!',help:'Je kanon zwaait heen en weer. Tik als het naar Krak wijst!',make(L,r){
+{t:'Krak: Kanonnen!',help:'Je kanon zwaait heen en weer. Tik als het naar Krak wijst! Gooit Krak een steen? Tik dan snel op de steen, dan gaat hij stuk voordat hij je boot raakt.',make(L,r){
   const G={score:0,max:6+r*2,time:0,t:0,a:0,kx:180,kv:35+r*25,b:null,s:[],hurt:0,n:3};
   G.step=dt=>{G.t+=dt;G.hurt-=dt;G.a=Math.sin(G.t*(.7+r*.2))*.62;G.kx+=G.kv*dt;if(G.kx<60||G.kx>300)G.kv*=-1;
     if(G.b){const b=G.b;b.p+=dt*2.4;b.x=180+Math.tan(b.a)*290*b.p;b.y=500-290*b.p;if(b.p>=1){if(Math.abs(b.x-G.kx)<106){good(G,G.kx,180,1,['#8a6fbd','#ffd24a']);G.hurt=.6;shakeT=.2;}else{boom(b.x,b.y,'#8fc4ff',12);oops(G,b.x,b.y,pick(LACH));}G.b=null;}}
@@ -2078,9 +2087,9 @@ const BOSS=[
   G.tap=(x,y)=>{const s=G.s.find(s=>Math.hypot(s.x-x,s.y-y)<70);if(s){G.s.splice(G.s.indexOf(s),1);boom(s.x,s.y,'#8b8b8e',14);ding(5);return;}if(!G.b){G.b={a:G.a,p:0,x:180,y:500};beep(160,.2,'square',.08);shakeT=.08;}};
   G.hint=()=>{const s=G.s.find(s=>s.y>330);if(s)return{x:s.x,y:s.y};const tx=180+Math.sin(G.a)*290;return !G.b&&Math.abs(180+Math.tan(G.a)*290-(G.kx+G.kv*.42))<55?{x:180,y:420}:null;};
   G.draw=()=>{lucht(G.t,'#8fd0ff');for(let j=0;j<10;j++)for(let i=0;i<8;i++)til('water'+(Math.floor(G.t*3)+j)%4,i*48,150+j*48+Math.sin(G.t*2+j)*2,48);
-    blok('plank_oak',G.kx-60,200,120,22);krak(G,G.kx,214,2.4);G.s.forEach(s=>rots(s.x,s.y,44,G.t*5));
+    blok('plank_oak',G.kx-60,200,120,22);krak(G,G.kx,214,2.4);G.s.forEach(s=>{const q=(G.t*1.6)%1;gx.strokeStyle='#ffe14d';gx.lineWidth=5;gx.globalAlpha=1-q*.6;gx.beginPath();gx.arc(s.x,s.y,30+q*12,0,7);gx.stroke();gx.globalAlpha=1;rots(s.x,s.y,44,G.t*5);});
     gx.save();gx.translate(180,500);gx.rotate(G.a);gx.setLineDash([6,8]);gx.strokeStyle='rgba(255,255,255,.5)';gx.lineWidth=3;gx.beginPath();gx.moveTo(0,0);gx.lineTo(0,-260);gx.stroke();gx.setLineDash([]);box(-14,-70,28,70,'#333');box(-18,-74,36,10,'#555');gx.restore();
-    box(100,500,160,40,'#6d4423');box(110,486,140,16,'#a9743f');if(G.b)box(G.b.x-10,G.b.y-10,20,20,'#222');};
+    box(100,500,160,40,'#6d4423');box(110,486,140,16,'#a9743f');if(G.b)box(G.b.x-10,G.b.y-10,20,20,'#222');if(G.s[0])txt('Tik op de steen!',180,418,24,'#ffe14d');};
   return G;}},
 /* 3 Grot: Krak gooit stenen in de mijnkar-gangen, pak de kristallen */
 {t:'Krak: Grot-race!',help:'Tik op een spoor om te wisselen. Ontwijk de stenen en pak de kristallen!',make(L,r){
@@ -2182,7 +2191,7 @@ weg:{t:'De weg bouwen!',leer:'Getallen',bouw:1,help:'Welk getal mist er in de ri
     const w=GW/G.o.length;G.o.forEach((v,i)=>{blok('stone',i*w+6,456,w-12,80);txt(v,(i+.5)*w,514,44);});};
   return G;}}
 });
-const LEER={stack:'Tellen',catch:'Kleuren',jump:'Timing',shop:'Rekenen',chop:'Links en rechts',bees:'Kleuren',runes:'Onthouden',balloon:'Tellen',fish:'Kleuren',grill:'Opletten',pop:'Kleuren',cart:'Reageren',mine:'Plannen',lava:'Timing',brush:'Dieren',snake:'Woorden maken',pattern:'Patronen',snow:'Cijfers',memory:'Onthouden en tellen',slide:'Sturen',boss:'Alles'};
+const LEER={stack:'Tellen',catch:'Kleuren',jump:'Timing',shop:'Rekenen',chop:'Timing',bees:'Kleuren',runes:'Onthouden',balloon:'Tellen',fish:'Kleuren',grill:'Opletten',pop:'Kleuren',cart:'Reageren',mine:'Plannen',lava:'Timing',brush:'Dieren',snake:'Woorden maken',pattern:'Patronen',snow:'Cijfers',memory:'Onthouden en tellen',slide:'Sturen',boss:'Alles'};
 Object.keys(LEER).forEach(k=>GAMES[k].leer=LEER[k]);
 SPOTS.woord=[2,3,3];SPOTS.schrijf=[0,6,4];SPOTM.schrijf=MISSIONS.findIndex(m=>m.g==='shop')+1;SPOTM.woord=MISSIONS.findIndex(m=>m.g==='pop')+1;
 const SPOTW={woord:'vera',schrijf:'bas'};const spotNpc=g=>SPOTW[g]||MISSIONS[SPOTM[g]].w;
@@ -2219,13 +2228,13 @@ function introScreen(){
   if(M.hpM)w.append(el(`<div class="card row" style="font-size:15px">❤️ ${M.hpM} hartjes${M.G.time?' en ⏱️ de tijd':''}. Op is op.</div>`));
   if(g==='boss')hapKeus(w,M);
   w.append(btn(g==='boss'?'⚔️ Start!':`▶ Niveau ${M.lv}`,'big green pls',()=>{noOver();if(M.hap){pay({[M.hap]:1});M.kr=(M.kr||0)+ETEN[M.hap][2];M.hap='';save();}M.ph='play';M.t0=performance.now();sfx.win();}));
-  if(g!=='boss')w.append(btn('🏆 Scorebord','big',()=>scoreBoard(true)));
+  w.append(btn('🏆 Scorebord','big',()=>scoreBoard(true)));
   w.append(btn('⬅ Terug','big red',closeGame));
 }
 /* 'win' = ronde gehaald, 'nog' = net niet: opnieuw proberen, 'klaar' = alle drie de sterren */
 function roundDone(M){const mis=streng()&&M.G.score<M.G.max;if(mis){M.op=M.g==='wacht'&&M.G.lv<=0?2:M.hpM>0&&M.hp<=0;M.straf=lft()>=18?Math.min(S.stars,1):0;if(M.straf){S.stars-=M.straf;save();}}if(M.g==='boss'){if(M.G.score>=M.G.max){M.won=3;return 'klaar';}if(mis){M.haal=[M.G.score,M.G.max];M.o.mis=(M.o.mis||0)+1;}newRound(M);return mis?'mis':'nog';}if(M.G.score>=M.G.max){M.won++;M.rnd++;M.zacht=0;M.pts+=50*M.lv;M.kroonNu=!M.fout;if(!M.fout){M.kroon=(M.kroon||0)+1;M.pts+=25*M.lv;}M.fout=0;if(M.o.save)M.o.save(M.rnd%RONDES);if(M.rnd>=RONDES)return 'klaar';newRound(M);return 'win';}M.haal=[M.G.score,M.G.max];M.zacht++;M.fout=0;newRound(M);return mis?'mis':'nog';}
 function sizeGame(){const r=$('game').getBoundingClientRect(),d=window.devicePixelRatio||1,k=Math.min(r.width/GW,(r.height-50*(parseFloat($('app').style.getPropertyValue('--z'))||1))/GH);EX=Math.max(0,Math.floor((r.width/k-GW)/2));if(EX<4)EX=0;gcv.style.width=(GW+2*EX)*k+'px';gcv.style.height=GH*k+'px';gcv.width=Math.round((GW+2*EX)*k*d);gcv.height=Math.round(GH*k*d);}
-function gameTick(M,dt){const G=M.G;M.el+=dt;if(M.gek>0)M.gek-=dt;M.idle+=dt;const s0=G.score;G.step(dt);if(M.kr>0&&M.g==='boss'){const d=G.score-(M.s0??s0);if(d>0){const n=Math.min(d,M.kr);M.kr-=n;G.score+=n;pop(180,250,'💪 Dubbel!','#8dffb8',34);}M.s0=G.score;}if(G.pts){M.pts+=G.pts;G.pts=0;if(M.rec&&!M.brk&&M.pts>M.rec){M.brk=1;pop(180,200,'Nieuw record!','#ffe14d',38);boom(180,220,['#ffe14d','#ff5b5b','#59d96b','#4aa8ff'],40,1.4);sfx.win();}}fx=fx.filter(p=>{p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return(p.l-=dt)>0;});flo=flo.filter(f=>{f.y-=46*dt;return(f.l-=dt*1.15)>0;});shakeT-=dt;return G.score>=G.max||(G.time&&M.el>G.time)||M.hpM>0&&M.hp<=0;}
+function gameTick(M,dt){const G=M.G;M.el+=dt;if(M.gek>0)M.gek-=dt;M.idle+=dt;const s0=G.score;G.step(dt);if(M.kr>0&&M.g==='boss'){const d=G.score-(M.s0??s0);if(d>0){const n=Math.min(d,M.kr);M.kr-=n;G.score+=n;pop(180,250,'💪 Dubbel!','#8dffb8',34);}M.s0=G.score;}if(G.pts){if(M.sch>0){const q=Math.min(M.sch,G.pts);M.sch-=q;G.pts-=q;}M.pts+=G.pts;G.pts=0;if(M.rec&&!M.brk&&M.pts>M.rec){M.brk=1;pop(180,200,'Nieuw record!','#ffe14d',38);boom(180,220,['#ffe14d','#ff5b5b','#59d96b','#4aa8ff'],40,1.4);sfx.win();}}fx=fx.filter(p=>{p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return(p.l-=dt)>0;});flo=flo.filter(f=>{f.y-=46*dt*(f.r||1);return(f.l-=dt*1.15*(f.r||1))>0;});shakeT-=dt;return G.score>=G.max||(G.time&&M.el>G.time)||M.hpM>0&&M.hp<=0;}
 function hand(x,y,t){gx.save();gx.translate(x,y+10+Math.abs(Math.sin(t/220))*14);gx.font='54px serif';gx.textAlign='center';gx.fillText('👆',0,44);gx.restore();}
 let gpT='';
 function gameLoop(t){
@@ -2238,20 +2247,20 @@ function gameLoop(t){
   const h1=`${M.hpM?`<span class="hpj${M.hp<=1?' laag':''}">${M.hpM>5?`❤️ ${M.hp}/${M.hpM}`:'❤️'.repeat(M.hp)+'🖤'.repeat(M.hpM-M.hp)}</span> `:''}<b>${M.pts}</b> <small>${M.g==='boss'?'':M.pts>M.rec&&M.rec?'🏆 Record!':'🏆'+M.rec}</small>`;if(h1!==gpT)$('gamePts').innerHTML=gpT=h1;
   if(M.ph==='play'){const p=Math.min(1,G.score/G.max);box(66,GH-19,228,17,'#111');box(69,GH-16,222*p,11,'#ffd23f');[0,1,2].forEach(i=>txt('★',232+i*26,GH-1,24,i<M.won?'#ffe14d':'#777'));
     if(M.wait>0){box(0,GH/2-66,GW,112,'rgba(0,0,0,.72)');txt(M.wait>.45?['Klaar?','Ster 2!','Ster 3!'][M.rnd]:'START!',180,GH/2+8,52,M.wait>.45?'#fff':'#8dffb8');}
-    if(G.time){const q=1-M.el/G.time;box(4,GH-19,56,17,'#111');box(7,GH-16,50*Math.max(0,q),11,q<.2?'#ff6a5a':'#7dc4ff');}
-    const h=G.hint&&G.hint();if(M.hand>0)M.hand-=dt;if(!(M.wait>0)&&h&&(M.hand>0||lft()<6&&!S.played[M.g]&&M.idle>3))hand(h.x,h.y,t);}
+    if(G.time>1&&G.time<400){const q=1-M.el/G.time;box(4,GH-19,56,17,'#111');box(7,GH-16,50*Math.max(0,q),11,q<.2?'#c8392e':'#2f78b8');txt(Math.max(0,Math.ceil(G.time-M.el))+'s',32,GH-5,14,'#fff');}
+    const h=G.hint&&G.hint();if(M.hand>0)M.hand-=dt;if(!(M.wait>0)&&h&&M.hand>0)hand(h.x,h.y,t);}
   requestAnimationFrame(gameLoop);
 }
 /* tussen de rondes: ga je voor de volgende ster? */
 function ask(r){
   const M=GM;M.ph='ask';
   if(r==='mis'){const [a,b]=M.haal,bs=M.g==='boss';sfx.no();glij(330,110,.5,'triangle',.07);const w=over(`<div style="font-size:52px;text-align:center">${M.op?'💔':'⏱️'}</div><div class="gt">${bs?'Krak wint deze keer':'Mislukt'}</div><div class="card" style="text-align:center;font-size:17px;line-height:1.4">${M.op===2?'De Knorren hebben alle oogst gepakt.':M.op?'Je hartjes zijn op.':'De tijd is om.'} Je had er ${a} van de ${b}.${M.straf?`<br>Dat kost je ⭐ ${M.straf}.`:''}</div><div class="pb" style="height:20px"><i style="height:16px;width:${Math.round(a/b*100)}%;background:#e0705a"></i></div>${rijp()?`<div class="card" style="text-align:center;font-size:15px;font-style:italic;background:#3d3550">💀 ${pick(MIS18L)}</div>`:''}${M.hpM?'<div class="card" style="text-align:center;font-size:15px">❤️ Je krijgt er voor de volgende poging extra hartjes bij.</div>':''}${bs&&M.hpM<10?'<div class="card" style="text-align:center;font-size:15px">Met een beter harnas en een helm krijg je meer hartjes.</div>':''}`);
-    w.append(btn('🔁 Opnieuw proberen','big gold',()=>{noOver();M.ph='play';M.t0=performance.now();M.wait=1.3;}),btn(bs?'👋 Later terugkomen':M.won?'🎁 Stoppen en beloning pakken':'👋 Stoppen','big',()=>bs?closeGame():endGame()));return;}
+    w.append(btn('🔁 Opnieuw proberen','big gold',()=>{noOver();M.ph='play';M.t0=performance.now();M.wait=1.3;}),btn(bs?'👋 Later terugkomen':M.won?'🎁 Stoppen en beloning pakken':'👋 Stoppen','big',()=>bs?closeGame():endGame()),btn('🏆 Scorebord','big',()=>scoreBoard(true)));return;}
   sfx.win();
   if(r==='win'){const n=M.won,w=over(`<div class="st3">${drie(n,'star')}</div><div class="gt">${['','Eerste ster!','Tweede ster!'][n]}</div>${M.kroonNu?'<div class="gt" style="font-size:18px">👑 Zonder foutje!</div>':''}<div class="card" style="text-align:center;font-size:18px">${rijp()?pick(WIN18):n===1?'Knap gedaan!':'Wauw, wat goed!'} Ga jij voor de ${n===1?'tweede':'derde'} ster? Hij is iets moeilijker!</div><div class="row" style="font-size:19px;padding:6px">Dan krijg je ⭐${beloning(M.lv,n+1)} en ${Object.keys(M.D.rw).map(I).join('')} ×${loot(M,n+1)}</div>`);
-    regen(w);w.append(btn('💪 Ja, ik durf!','big gold pls',()=>{noOver();M.ph='play';M.t0=performance.now();M.wait=1.3;}),btn(M.g==='boss'?'👋 Straks verder':'🎁 Stoppen en beloning pakken','big',()=>M.g==='boss'?closeGame():endGame()));}
+    regen(w);w.append(btn('💪 Ja, ik durf!','big gold pls',()=>{noOver();M.ph='play';M.t0=performance.now();M.wait=1.3;}),btn(M.g==='boss'?'👋 Straks verder':'🎁 Stoppen en beloning pakken','big',()=>M.g==='boss'?closeGame():endGame()),btn('🏆 Scorebord','big',()=>scoreBoard(true)));}
   else{const [a,b]=M.haal,w=over(`<div style="font-size:52px;text-align:center">💪</div><div class="gt">Bijna!</div><div class="card" style="text-align:center;font-size:18px">${`Je had er ${a} van de ${b}. Probeer het nog eens, je kunt het!`}</div><div class="pb" style="height:20px"><i style="height:16px;width:${Math.round(a/b*100)}%;background:#ffd23f"></i></div>`);
-    w.append(btn('🔁 Nog een keer!','big gold pls',()=>{noOver();M.ph='play';M.t0=performance.now();M.wait=1.3;}),btn(M.g==='boss'?'👋 Straks verder':'🎁 Stoppen','big',()=>M.g==='boss'?closeGame():endGame()));}
+    w.append(btn('🔁 Nog een keer!','big gold pls',()=>{noOver();M.ph='play';M.t0=performance.now();M.wait=1.3;}),btn(M.g==='boss'?'👋 Straks verder':'🎁 Stoppen','big',()=>M.g==='boss'?closeGame():endGame()),btn('🏆 Scorebord','big',()=>scoreBoard(true)));}
 }
 const loot=(M,st)=>Math.max(1,Math.round((st+1)/3*(1+(M.lv-1)*.4)));
 /* confetti in een eigen laag over het scherm: scrolt niet mee, blijft niet liggen en ruimt zichzelf op */
@@ -2272,7 +2281,7 @@ function endGame(){
   const mx=M.g==='boss'?0:maxLv(M.g);
   if(M.lv<mx)w.append(btn(`🚀 Niveau ${M.lv+1} proberen?`,'big gold pls',()=>openGame(M.g,{...M.o,wk:null,lv:M.lv+1})));
   else if(mx&&st<2&&M.lv<NIV)w.append(el(`<div class="card row">Haal ⭐⭐ voor niveau ${M.lv+1}!</div>`));
-  const on=el('<div class="eindk"></div>');if(M.g!=='boss'||M.o.again)on.append(btn('🔁 Nog eens','big blue',()=>openGame(M.g,{...M.o,wk:null,lv:M.lv})));on.append(btn('👍 Verder','big green',closeGame));w.append(on);
+  const on=el('<div class="eindk"></div>');if(M.g!=='boss'||M.o.again)on.append(btn('🔁 Nog eens','big blue',()=>openGame(M.g,{...M.o,wk:null,lv:M.lv})));on.append(btn('👍 Verder','big green',closeGame));w.append(on,btn('🏆 Scorebord','big',()=>scoreBoard(true)));
 }
 function closeGame(){const M=GM;if(M&&(M.ph==='play'||M.ph==='ask'||M.ph==='pauze')&&M.won>0&&M.g!=='boss'){endGame();return;}GM=null;leesAls=0;hush();noOver();$('game').classList.remove('show');updateGuide();if(M&&M.ph==='end'&&M.o.after)M.o.after();}
 /* ===== Scorebord: jouw records en die van je familie ===== */
@@ -2306,7 +2315,7 @@ const lk=(g,a=lft())=>{a=a||5;return g+(a===5?'':a<12?'@'+a:a<16?'@12':'@18')+(a
 const ALT={};
 let SP=g=>{const a=lft(),v=(ALT[g]||[]).find(v=>a>=v.min&&a<=v.max);return v?{rw:GAMES[g].rw,k:1,...v}:GAMES[g];};
 const mT=M=>M.type==='spot'?'Speel: '+SP(M.g).t+(M.lv>1?` (niveau ${M.lv})`:''):M.t;
-const JEUGD=[],mL=M=>{const a=lft(),i=MISSIONS.indexOf(M);if(a>=12&&GROOT[i])return GROOT[i];const v=M.type==='spot'&&SP(M.g);return v&&v.l||a>=9&&JEUGD[i]||M.l||M.t;};
+const JEUGD=[],mL=M=>{if(M.klus)return lft()>=12&&M.gr||M.l;const a=lft(),i=MISSIONS.indexOf(M);if(a>=12&&GROOT[i])return GROOT[i];const v=M.type==='spot'&&SP(M.g);return v&&v.l||a>=9&&JEUGD[i]||M.l||M.t;};
 const storyT=z=>{const a=lft();return a>=12?STORYG[z]:a>=9?STORYJ[z]:STORY[z][1];};
 
 /* ----- sommen die passen bij de leeftijd ----- */
@@ -2346,7 +2355,7 @@ function picnicSom(L){
   const IT=['apple','carrot','egg','bread','fish','honey','cake','milk'],G={score:0,max:8,time:0,t:0,x:430,to:80,dn:0};
   const nieuw=()=>{G.c=pick(KLANT.filter(c=>c!==G.c));G.s=som(lft(),XL+Math.floor(G.score/3));G.o=opties(G.s,4);G.x=430;G.dn=0;G.i=[pick(IT),pick(IT),pick(IT)];G.q=`${G.s.t.replace('×','keer').replace('−','min').replace('÷','gedeeld door')}. Hoeveel is dat?`;};nieuw();
   G.step=dt=>{G.t+=dt;if(G.dn){G.dn-=dt;G.x-=300*dt;if(G.dn<=0)nieuw();return;}G.x+=(G.to-G.x)*Math.min(1,dt*7);};
-  G.tap=(x,y)=>{if(G.dn||y<420)return;const i=(x>180?1:0)+(y>481?2:0);if(G.o[i]===G.s.a){good(G,180,330);pop(180,300,G.s.a+'!','#8dffb8',56);G.dn=1.1;}else oops(G,x,430,G.o[i]<G.s.a?'Meer!':'Minder!');};
+  G.tap=(x,y)=>{if(G.dn||y<420)return;const i=(x>180?1:0)+(y>481?2:0);if(G.o[i]===G.s.a){good(G,180,330);pop(180,300,G.s.a+'!','#8dffb8',56);G.dn=1.1;}else oops(G,x,430,pick(['Dat is het niet','Reken nog eens']));};
   G.hint=()=>{if(G.dn)return null;const i=G.o.indexOf(G.s.a);return{x:90+(i%2)*180,y:444+(i>1?62:0)};};
   G.draw=()=>{toonbank(G,G.s.t);G.i.forEach((k,i)=>{box(58+i*90,320,64,58,'rgba(255,255,255,.85)');it(k,90+i*90,350,56);});G.o.forEach((n,i)=>{const x=(i%2)*180,y=424+(i>1?60:0),c=G.dn&&n===G.s.a?'#4fb83a':'#3f86e0';box(x+8,y,164,54,'#111');box(x+11,y+3,158,48,c);box(x+11,y+3,158,5,shade(c,.4));box(x+11,y+45,158,6,shade(c,-.35));txt(n,x+90,y+39,34);});};
   return G;
@@ -2501,7 +2510,7 @@ const STORYG=[
  'Sneeuwland. De verwarming staat op achttien, want ik heb de energierekening gezien. Het laatste kristal ligt hier.'];
 const GROOT=['Eerst hout. Niet zeuren over je rug, gewoon door de knieën.','Van hout maak je planken. Geen handleiding, geen inbussleutel, wat een feest.','Nu stokken. Ja, dit is echt je zaterdagavond.','Een houweel! Goedkoper dan de sportschool.','Een werkbank. Vanaf nu heb jij een hobbykamer.','Steen hakken. Goed tegen werkstress.','Kom bouwen! Hoog, recht, en zonder vergunning.','Fruit vangen. Vijf porties per dag, zei de huisarts.','Boer Bas zoekt een huis. De wachtlijst is achttien jaar, tenzij jij even bouwt.',
  'Top huis! Haal jij wol bij het schaap? Hij weet ervan.','Een akker! Eindelijk iets dat wél groeit, anders dan mijn spaarrekening.','Mijn varken traint voor de marathon. Ik kijk vanaf de bank.','Geef het varkentje tarwe. Liefde gaat door de maag, bij jou ook, ik zie het.','Vers brood. De hele straat gaat straks ineens op bezoek.','Picknick met alle dieren. Iemand vergeet altijd de borden.','Een kist met een slot. Ik was de code kwijt, net als mijn DigiD.','Een altaar lokt Krak hierheen. Of een open zak chips, maar dit is netter.','Daar is Krak! Praten hielp niet, dus nu met appels.',
- 'Ik heb trek. En nee, ik eet geen salade.','Finn slaapt in een boom. Hij noemt het tiny house.','Wie hakt het snelst? Verliezer ruimt op.','Een stenen houweel. Een upgrade zonder nieuw abonnement.','Kool! De barbecue kan aan. In december, jawel.','Fakkels. Ledlampen zijn hier nog niet uitgevonden.','Drie kippen kwijt. Ze reageren ook niet in de groepsapp.','Vlieg met de bij langs de bloemen. Het beste woon-werkverkeer dat er is.','Krak sloopte de brug. Jij bent nu Rijkswaterstaat.','Een vosje. Hij is dol op bessen en op jouw kippen.','Zora wil hier wonen. Tovenaar, dus ze betaalt met rook.','Onthoud jij de toverkleuren? Jij weet niet eens waar je sleutels liggen.','Kook soep. Krak ruikt het van kilometers ver. Mijn buren ook.','Ballonnen! Voor een feestje dat ik niet wilde.','Nog een kist. Ik verzamel ze, zegt mijn therapeut.','Zet het altaar neer. Dan komt Krak. Zonder afspraak, natuurlijk.','Daar is hij. Gewoon knikken en meppen.',
+ 'Ik heb trek. En nee, ik eet geen salade.','Finn slaapt in een boom. Hij noemt het tiny house.','Slingeren aan een touw. De fysiotherapeut kijkt mee.','Een stenen houweel. Een upgrade zonder nieuw abonnement.','Kool! De barbecue kan aan. In december, jawel.','Fakkels. Ledlampen zijn hier nog niet uitgevonden.','Drie kippen kwijt. Ze reageren ook niet in de groepsapp.','Vlieg met de bij langs de bloemen. Het beste woon-werkverkeer dat er is.','Krak sloopte de brug. Jij bent nu Rijkswaterstaat.','Een vosje. Hij is dol op bessen en op jouw kippen.','Zora wil hier wonen. Tovenaar, dus ze betaalt met rook.','Onthoud jij de toverkleuren? Jij weet niet eens waar je sleutels liggen.','Kook soep. Krak ruikt het van kilometers ver. Mijn buren ook.','Ballonnen! Voor een feestje dat ik niet wilde.','Nog een kist. Ik verzamel ze, zegt mijn therapeut.','Zet het altaar neer. Dan komt Krak. Zonder afspraak, natuurlijk.','Daar is hij. Gewoon knikken en meppen.',
  'Vera zoekt een huis aan zee. Vraagprijs: twee nieren. Of jij bouwt het.','Vissen. Uren zitten, niks zeggen. Noem het gerust vakantie.','Een oven! Vanaf nu is alles krokant.','Schep zand. De helft zit straks toch in je schoenen.','Van zand maak je glas. Van je weekend maak je dit.','Schelpen knallen. Nuttig? Nee. Lekker? Ja.','Een vuurtoren. Want zij heeft de weg gevraagd en hij niet.','Barbecue! Iedereen heeft ineens een mening over jouw vlees.','De schildpad lust vis. Hij heeft geen haast. Neem een voorbeeld.','Vier schelpen. Niet onderhandelen met de krab.','Een kist op het strand. Vast weer reclame.','Nu lokken we Krak naar het strand. Hij is wit. Geef hem factor vijftig.','Kanonnen! Buurman klaagt al.',
  'Mo wil een stevig huis. Hij is geen fan van daglicht, of mensen.','Een ritje in de mijnkar. Geen gordels, geen garantie.','IJzer zit in steen. Net als vlak voor het weekend: diep graven.','IJzer smelten. Vijf minuten. Perfecte tijd voor koffie.','Met ijzer hak je goud. Bel je baas maar af.','Drilpuddingen! Net het dessert in de bedrijfskantine.','Graven maar. Als je iets vindt, was het van mij.','Gloeisteen. Gratis verlichting, neem dat, energieleverancier.','Een vleermuis. Slaapt overdag, leeft \u2019s nachts. Net een puber.','Zet mij maar aan het werk. Ik declareer het later.','De vloer is lava. Vroeger was dat een spelletje. Nu is het de cv-ketel.','Een kist in een grot. Wat kan er misgaan?','Bouw het altaar. Ik hoor Krak al stampen. Of het is de bovenbuurman.','Zet je helm recht. Krak kent geen arbowet.',
  'Sami woont in een tent. Romantisch, tot je naar de wc moet.','Botten zoeken. Niet die van jou, al kraken ze net zo.','Schapen in de woestijn. Iemand heeft de navigatie gevolgd.','Touw. Voor de put. En voor alle losse eindjes.','Bouw een put. Een kop thee kost hier dertig stappen.','Een slang met trek. Kijk uit voor je tenen.','Kamelen eten cactus. Jij at vorige week koude pizza, dus niet oordelen.','Smaragd! Zeg thuis maar dat het uit de aanbieding kwam.','Goudstaven. Eindelijk een pensioenplan.','Bouw een piramide. Van stenen, niet zo eentje met deelnemers.','Weer een slot. Probeer eens 1234.','Bijna klaar! Lok Krak hierheen, hij komt vast te laat.','Krak rolt met rotsen. Springen dus. Eerst even rekken.',
@@ -3614,7 +3623,7 @@ Object.assign(ACT,{graf:['Lezen',0]});
 /* ===== VERHAAL PER LEEFTIJD: 9 t/m 17 krijgt droge grapjes, 18+ de zwarte humor ===== */
 JEUGD.push('Eerst hout. De boom vindt het niet erg, hij heeft geen mening.','Van hout maak je planken. Hout, maar dan platter.','Stokken. Het nut volgt vanzelf, vertrouw me.','Een houweel! Nu mag je dingen slopen en heet het werken.','Een werkbank. Je kamer opruimen telt niet, dit wel.','Steen hakken. Steen zegt nooit nee.','Hoe hoog kan jouw toren? De mijne viel om. We praten er niet over.','Vang het fruit. Of wees erbij als het op de grond valt, ook leuk.','Boer Bas zoekt een huis. Hij slaapt nu naast een varken, en het varken klaagt.',
  'Haal wol bij het schaap. Hij doet alsof hij je niet ziet.','Een akker. Zaaien, wachten, wachten, brood. Snel is het niet.','Mijn varken doet mee aan een race. Hij weet alleen niet dat het een race is.','Geef het varkentje tarwe. Zo werkt vriendschap: met snacks.','Bak een brood. Als het verbrandt, noemen we het toast.','Picknick met alle dieren. Niemand heeft een bord mee. Verrassend.','Een kist met een slot. De sleutel is een puzzel, want makkelijk was te makkelijk.','Bouw het altaar. Dan komt Krak. Hij houdt van aandacht.','Daar is Krak! Zijn plan is stampen. Meer plan is er niet.',
- 'Drie appels. Eentje voor mij, eentje voor jou, eentje voor de zekerheid.','Finn wil een huis in het bos. Met bomen als buren, die zeuren tenminste niet.','Hakken tegen de klok. De klok is er al aan gewend om te winnen.','Een stenen houweel. Hout was toch meer een fase.','Kool, uit de grond. Niet die van oma met worst.','Maak fakkels. In het donker is elke struik een monster.','Drie kippen kwijt. Ze zijn niet verdwaald, zeggen ze zelf.','Vlieg met de bij. Zij doet het werk, jij krijgt de honing. Best eerlijk.','De brug is stuk. Dat was Krak. Hij noemt het "ruimte maken".','Een vosje! Hij kijkt schattig. Dat is zijn hele tactiek.','Zora de tovenaar wil hier wonen. Haar vorige huis is een kikker nu.','Onthoud de kleuren. Je hoofd zegt ja, je vingers zeggen iets anders.','Kook soep. Proeven mag. Vragen wat erin zit niet.','Ballonnen op volgorde. Ze zijn gevuld met lucht en een beetje stress.','Nog een kist. Wie verstopt die dingen toch? En waarom zo slecht?','Bouw het bruine altaar. Bruin was over, alle leuke kleuren waren op.','Daar is Krak weer. Hij heeft geoefend. Je ziet er niks van.',
+ 'Drie appels. Eentje voor mij, eentje voor jou, eentje voor de zekerheid.','Finn wil een huis in het bos. Met bomen als buren, die zeuren tenminste niet.','Slingeren door het bos. Loslaten is het makkelijke deel.','Een stenen houweel. Hout was toch meer een fase.','Kool, uit de grond. Niet die van oma met worst.','Maak fakkels. In het donker is elke struik een monster.','Drie kippen kwijt. Ze zijn niet verdwaald, zeggen ze zelf.','Vlieg met de bij. Zij doet het werk, jij krijgt de honing. Best eerlijk.','De brug is stuk. Dat was Krak. Hij noemt het "ruimte maken".','Een vosje! Hij kijkt schattig. Dat is zijn hele tactiek.','Zora de tovenaar wil hier wonen. Haar vorige huis is een kikker nu.','Onthoud de kleuren. Je hoofd zegt ja, je vingers zeggen iets anders.','Kook soep. Proeven mag. Vragen wat erin zit niet.','Ballonnen op volgorde. Ze zijn gevuld met lucht en een beetje stress.','Nog een kist. Wie verstopt die dingen toch? En waarom zo slecht?','Bouw het bruine altaar. Bruin was over, alle leuke kleuren waren op.','Daar is Krak weer. Hij heeft geoefend. Je ziet er niks van.',
  'Vera zoekt een huis aan zee. Met uitzicht op zee. Ze is daar heel duidelijk in.','Diep vissen. De vissen weten dat je er bent. Ze doen alsof ze druk zijn.','Een oven! Nu kun je dingen warm maken die koud prima waren.','Schep zand. Er is genoeg. Dit is letterlijk een strand.','Van zand maak je glas. Klinkt nep, is echt.','Knal de schelpen. Zoek kleuren die bij elkaar passen, net als sokken.','De vuurtoren. Zodat schepen weten waar ze niet moeten parkeren.','Tijd om te grillen. Zwart is geen smaak.','De schildpad lust vis. Hij komt eraan. Straks. Morgen misschien.','Vier schelpen. De krab zegt dat ze van hem zijn. Hij heeft geen bonnetje.','Een kist op het strand. Piraten ruimen dus ook niet op.','Bouw het gele altaar. Krak houdt van zandkastelen. Van het slopen dan.','Krak op het strand! Hij is vergeten zich in te smeren.',
  'Mo wil een huis in de grot. Lekker rustig, zegt hij, tussen de vleermuizen.','De mijnkar heeft geen stuur en geen rem. Verder top.','IJzer zit in steen. Verstoppertje, maar dan heel saai.','Smelt het ijzer. Wachten hoort erbij. Sorry.','Goud! Het blinkt. Verder doet het niks, net als mijn neef.','Drilpuddingen. Ze stuiteren op je af en hebben er zin in.','Graaf diep. Naar beneden is het makkelijk. Daarna denken we wel verder.','Gloeisteen. Een lamp zonder stekker. Magie, of gewoon handig.','Een vleermuis. Hij hangt de hele dag rond, en dat is voor hem een compliment.','Laat Mo werken. Delegeren heet dat. Klinkt beter dan niks doen.','De vloer is lava. Eindelijk eens echt.','Een kist in de grot. In het donker. Vast heel verstandig.','Bouw het paarse altaar. De grot galmt nu al.','Krak in het donker! Hij ziet ook niks, dus het is eerlijk.',
  'Sami woont in een tent. Hij is klaar met zand in zijn bed.','Botten zoeken. Een dino heeft ze laten slingeren.','Vier schapen in de woestijn. Met een dikke trui aan. Echt slim zijn ze niet.','Touw. Voor de waterput. Knopen leren we later.','Een waterput. Zand drinken was geen succes.','De letterslang eet letters. Op volgorde, want hij is netjes.','De kameel lust cactus. Met stekels en al. Respect.','Smaragd! Groen en zeldzaam. Net als een schone sok.','Goudstaven. Wat je ermee doet? Naar kijken, vooral.','Bouw een piramide. Van onder naar boven, anders wordt het gênant.','Weer een kist met een slot. De puzzelmaker had duidelijk tijd over.','Bouw het rode altaar. Krak is onderweg. Hij heeft files met zichzelf.','Krak rolt met rotsen. Springen. Dat is de hele uitleg.',
@@ -4173,7 +4182,7 @@ W18.splice(0,W18.length,['WEKKER',0,'Daar begint de ellende'],['KOFFIE',0,'Zonde
 HOERA18.splice(0,HOERA18.length,`Netjes!`,`Mooi zo!`,`Goed bezig!`,`Knap!`);OEPS18.splice(0,OEPS18.length,`Mis!`,`Helaas!`,`Zonde!`,`Jammer!`);
 WIN18.splice(0,WIN18.length,`Netjes gedaan.`,`Dat ging goed.`,`Kijk, zo moet het.`);EIND18.splice(0,EIND18.length,`Volgende keer beter`,`Goed gedaan`,`Heel goed`,`Perfect!`);
 Object.keys(GRAP18).forEach(k=>delete GRAP18[k]);
-Object.assign(GRAP18,{stack:`Recht bouwen is een vak. Scheef bouwen heet tegenwoordig architectuur.`,catch:`Newton kreeg een appel op zijn hoofd en werd beroemd. Bij de meeste mensen is het gewoon een buil.`,jump:`Het varken rent voor zijn plezier. Dat zegt hij tenminste.`,chop:`Pas op voor de takken. Die kijken niet uit.`,runes:`Zo'n spel waarbij je zeker weet dat je het weet. Tot je moet tikken.`,fish:`Vissen is wachten met een stok in je hand.`,grill:`Iedereen heeft een mening over jouw vlees. Laat je niet gek maken.`,cart:`De rem zit rechts. Zat. Zat rechts.`,lava:`De vloer is lava. Vroeger moest je dat er zelf bij bedenken.`,hamer:`Lees de bouwtekening. Echt. Ook jij.`,kook:`Volg het recept. Improviseren mag als je het gerecht al eens gelukt is.`,ritme:`Blijf in de maat. Niemand kijkt. Nou ja, wel een beetje.`,hoeden:`Kippen luisteren niet. Dat geeft niks, dat doen ze thuis ook niet.`,wacht:`Er hing een bordje: pas op voor de hond. Er is geen hond. Daar waren de Knorren snel achter.`,boss:`Fouten kosten je een leven. Een goed harnas geeft je er een paar extra.`});
+Object.assign(GRAP18,{stack:`Recht bouwen is een vak. Scheef bouwen heet tegenwoordig architectuur.`,catch:`Newton kreeg een appel op zijn hoofd en werd beroemd. Bij de meeste mensen is het gewoon een buil.`,jump:`Het varken rent voor zijn plezier. Dat zegt hij tenminste.`,chop:`Loslaten is een kunst. Vasthouden ook. Kies op tijd.`,runes:`Zo'n spel waarbij je zeker weet dat je het weet. Tot je moet tikken.`,fish:`Vissen is wachten met een stok in je hand.`,grill:`Iedereen heeft een mening over jouw vlees. Laat je niet gek maken.`,cart:`De rem zit rechts. Zat. Zat rechts.`,lava:`De vloer is lava. Vroeger moest je dat er zelf bij bedenken.`,hamer:`Lees de bouwtekening. Echt. Ook jij.`,kook:`Volg het recept. Improviseren mag als je het gerecht al eens gelukt is.`,ritme:`Blijf in de maat. Niemand kijkt. Nou ja, wel een beetje.`,hoeden:`Kippen luisteren niet. Dat geeft niks, dat doen ze thuis ook niet.`,wacht:`Er hing een bordje: pas op voor de hond. Er is geen hond. Daar waren de Knorren snel achter.`,boss:`Fouten kosten je een leven. Een goed harnas geeft je er een paar extra.`});
 JLOL.splice(0,JLOL.length,`Ze blaast ze uit. In drie keer, met pauze.`,`De brandweer staat alvast klaar.`,`De bakker rekent per kaarsje.`,`"Doe maar gewoon," zei ze. Er zijn tachtig mensen.`,`Er wordt gezongen. Niet mooi, wel hard.`,`Het cadeau is een puzzel. Er mist vast een stukje.`);
 JARIG.splice(0,JARIG.length,['Oma wordt',94],['Opa wordt',88],['Tante wordt',71],['De schildpad wordt',140],['De burgemeester wordt',66],['Oom wordt',83],['De buurvrouw wordt',59],['Zora wordt',212],['Pim wordt',313],['De buurman wordt',77]);
 GAST.splice(0,GAST.length,['👵','De tante'],['👰','De ex'],['👴','De oom'],['🤡','De neef'],['👩‍🍳','De zus'],['🧔','De buurman']);
@@ -4849,7 +4858,7 @@ stack:[`Recht bouwen is een vak. Scheef bouwen heet tegenwoordig architectuur.`,
 catch:[`Newton kreeg een appel op zijn hoofd en werd beroemd. Bij de meeste mensen is het gewoon een buil.`,`Fruit dat valt is rijp. Mensen die vallen zijn vooral oud.`],
 jump:[`Het varken rent voor zijn plezier. Dat zegt hij tenminste. De slager staat bij de finish.`,`Hij traint al weken. Hij denkt dat de hoofdprijs een ham is. Hij weet nog niet van wie.`],
 shop:[`Iedereen neemt iets mee. Bas neemt een salade mee. Bas wordt niet meer gevraagd.`,`Mieren zijn ook gasten. Ze blijven alleen langer.`],
-chop:[`Pas op voor de takken. Die kijken niet uit.`,`Een boom van honderd jaar. Jij hebt twintig seconden. Zo voelt de natuur zich nou elke dag.`],
+chop:[`Loslaten is een kunst. Vasthouden ook. Kies op tijd.`,`Finn knoopt de touwen zelf. Hij oefent nog met knopen.`],
 bees:[`Een bij werkt zich letterlijk dood en krijgt daar geen pensioen voor. Dus: net als jij, maar met honing.`,`Ze steekt maar één keer. Daarna heeft ze er spijt van, maar heel kort.`],
 runes:[`Zo'n spel waarbij je zeker weet dat je het weet. Tot je moet tikken.`,`Zora heeft dit zelf bedacht. Haar vorige leerling heeft nu vier poten en is er heel tevreden mee.`],
 balloon:[`Hoe ouder de jarige, hoe korter het liedje. Uit beleefdheid.`,`Er zijn meer kaarsjes dan rookmelders.`],
@@ -5638,20 +5647,20 @@ const volgGrap=()=>{const k=groep(),Z=volgGrap;if(Z.k!==k||!(Z.z||[]).length){Z.
 /* ----- 7. SCHATZOEKEN met een metaaldetector ----- */
 const VONDST=[['goldbar','Een goudstaaf!'],['shell','Een oude schelp!'],['k_well','Een vaas!'],['diamond','Een diamant!'],['emerald','Een smaragd!'],['ingot','Een oud zwaard... stukje!'],['star','Een stukje ster!']],VONDST18=[['goldbar','Goud! Of een kroon. Van een kies.'],['shell','Een urn. Nog vol.'],['diamond','Een trouwring. Met briefje: nooit meer.'],['ingot','Een kogel uit 1740. Hij miste.'],['k_well','De vaas van je schoonmoeder'],['emerald','Farao\'s oogje. Letterlijk.'],['star','Een sleutel van niks']];
 function detector(L){
-  const G={score:0,max:5+Math.round(XL*.3),time:72,t:0,x:180,y:380,tx:180,ty:380,sch:[],gat:[],sc:[],blik:[],pi:0,si:0,g:0,q:'Schuif over het zand. Gaat hij snel piepen, druk dan op graven'};
+  const G={score:0,max:5+Math.round(XL*.3),time:lft()<9?50:46,t:0,x:180,y:380,tx:180,ty:380,sch:[],gat:[],sc:[],blik:[],pi:0,si:0,g:0,q:'Schuif over het zand. Gaat hij snel piepen, druk dan op graven'};
   const vrij=()=>{for(let i=0;i<60;i++){const p={x:ri(34,326),y:ri(96,452)};if([...G.sch,...G.gat,...G.blik].every(q=>Math.hypot(q.x-p.x,q.y-p.y)>62)&&Math.hypot(p.x-G.x,p.y-G.y)>90)return p;}return{x:ri(34,326),y:ri(96,452)};};
   G.sch=[];for(let i=0;i<(XL<4?2:1);i++)G.sch.push(vrij());if(XL>3)for(let i=0;i<Math.min(3,Math.floor(XL/2.4));i++)G.blik.push(vrij());if(XL>2.5)for(let i=0;i<Math.min(3,Math.ceil(XL/3.5));i++)G.sc.push({x:ri(40,320),y:ri(120,420),a:Math.random()*6,t:0});
   const sterk=()=>{let b=0,k='';G.sch.forEach(s=>{const q=clamp(1-Math.hypot(s.x-G.x,s.y-G.y)/170,0,1);if(q>b){b=q;k='s';}});G.blik.forEach(s=>{const q=clamp(1-Math.hypot(s.x-G.x,s.y-G.y)/95,0,1);if(q>b){b=q;k='b';}});return[b,k];};
-  const graaf=()=>{if(G.g>0)return;G.g=.55;ruis(.14,.1,800);boom(G.x,G.y,['#d9b87a','#b8935a'],14);const i=G.sch.findIndex(s=>Math.hypot(s.x-G.x,s.y-G.y)<27);if(i>=0){const s=G.sch.splice(i,1)[0],v=pick(rijp()?VONDST18:VONDST);G.gat.push({x:s.x,y:s.y,k:v[0]});good(G,s.x,s.y);pop(180,118,v[1],'#ffe14d',20);G.sch.push(vrij());}else{const b=G.blik.findIndex(s=>Math.hypot(s.x-G.x,s.y-G.y)<27);G.gat.push({x:G.x,y:G.y,k:b>=0?'blik':''});if(b>=0){G.blik.splice(b,1);oops(G,G.x,G.y,'Een blikje. Rood is rommel!');}else{const q=sterk()[0];oops(G,G.x,G.y,q>.6?'Warm! Net ernaast':q>.25?'Lauw':'Koud');}}if(G.gat.length>14)G.gat.shift();};
+  const graaf=()=>{if(G.g>0)return;G.g=.55;ruis(.14,.1,800);boom(G.x,G.y,['#d9b87a','#b8935a'],14);const i=G.sch.findIndex(s=>Math.hypot(s.x-G.x,s.y-G.y)<27);if(i>=0){const s=G.sch.splice(i,1)[0],v=pick(rijp()?VONDST18:VONDST);G.gat.push({x:s.x,y:s.y,k:v[0]});good(G,s.x,s.y);G.vb=[v[1],3.2];G.sch.push(vrij());}else{const b=G.blik.findIndex(s=>Math.hypot(s.x-G.x,s.y-G.y)<27);G.gat.push({x:G.x,y:G.y,k:b>=0?'blik':''});if(b>=0){G.blik.splice(b,1);oops(G,G.x,G.y,'Een blikje. Rood is rommel!');}else{const q=sterk()[0];oops(G,G.x,G.y,q>.6?'Warm! Net ernaast':q>.25?'Lauw':'Koud');}}if(G.gat.length>14)G.gat.shift();};
   G.tap=(x,y)=>{if(y>486){graaf();return;}G.tx=clamp(x,16,344);G.ty=clamp(y-(gdown?26:0),84,470);};G.drag=(x,y)=>{if(y<=486){G.tx=clamp(x,16,344);G.ty=clamp(y-(gdown?26:0),84,470);}};
-  G.step=dt=>{G.t+=dt;G.g-=dt;const d=Math.min(1,dt*10);if(G.g<=0){G.x+=(G.tx-G.x)*d;G.y+=(G.ty-G.y)*d;}const [q,k]=sterk();G.q_=q;G.k_=k;if((G.pi-=dt)<=0){G.pi=1.05-q*.97;if(q>.03)beep(k==='b'?210+q*60:420+q*900,.045,'square',.03);G.fl=.07;}G.fl-=dt;
+  G.step=dt=>{G.t+=dt;G.g-=dt;if(G.vb&&(G.vb[1]-=dt)<=0)G.vb=null;const d=Math.min(1,dt*10);if(G.g<=0){G.x+=(G.tx-G.x)*d;G.y+=(G.ty-G.y)*d;}const [q,k]=sterk();G.q_=q;G.k_=k;if((G.pi-=dt)<=0){G.pi=1.05-q*.97;if(q>.03)beep(k==='b'?210+q*60:420+q*900,.045,'square',.03);G.fl=.07;}G.fl-=dt;
     G.sc.forEach(s=>{s.t-=dt;if(s.t<=0){s.a=Math.random()*6.28;s.t=1+Math.random()*2;}s.x+=Math.cos(s.a)*(22+XL*4)*dt;s.y+=Math.sin(s.a)*(22+XL*4)*dt;if(s.x<24||s.x>336)s.a=Math.PI-s.a;if(s.y<90||s.y>450)s.a=-s.a;s.x=clamp(s.x,24,336);s.y=clamp(s.y,90,450);if(Math.hypot(s.x-G.x,s.y-G.y)<26&&G.t>(G.pr||0)){G.pr=G.t+1.6;oops(G,s.x,s.y,'Prik! Een schorpioen');G.ty=clamp(G.y+90,84,470);}});};
   G.hint=()=>{const s=G.sch.map(s=>[Math.hypot(s.x-G.x,s.y-G.y),s]).sort((a,b)=>a[0]-b[0])[0];return s[0]<20?{x:180,y:520}:{x:s[1].x,y:s[1].y+(gdown?26:0),drag:1};};
   G.draw=()=>{fill('g2',0,0,GW,GH);for(let i=0;i<14;i++)box(i*53%350,90+i*71%380,30,3,'rgba(150,110,50,.25)');G.gat.forEach(g=>{box(g.x-20,g.y-10,40,24,'#8a6632');box(g.x-15,g.y-6,30,16,'#5d4320');if(g.k==='blik'){box(g.x-7,g.y-10,14,18,'#b83a2e');box(g.x-7,g.y-10,14,4,'#ccc');}else if(g.k)it(g.k,g.x,g.y-6,34);});
     G.sc.forEach(s=>{box(s.x-10,s.y-5,20,11,'#4a2412');box(s.x+10,s.y-3,8,5,'#4a2412');box(s.x-15,s.y-10,6,8,'#4a2412');box(s.x-13,s.y-17,5,8,'#7a3a1a');[-1,1].forEach(o=>box(s.x-4+Math.sin(G.t*14)*2,s.y+o*8,10,2,'#2a1208'));});
     sp(ikS(Math.hypot(G.tx-G.x,G.ty-G.y)>8?Math.floor(G.t*9)%4:0),clamp(G.x+(G.x>180?-46:46),20,340),G.y+30,2.2);const q=G.q_||0,rood=G.k_==='b',c=rood?'#ff6a5a':q>.84?'#59d96b':q>.4?'#ffe14d':'#9fb4c8';gx.strokeStyle='#333';gx.lineWidth=5;gx.beginPath();gx.moveTo(clamp(G.x+(G.x>180?-38:38),20,340),G.y-2);gx.lineTo(G.x,G.y);gx.stroke();gx.strokeStyle=G.fl>0?'#fff':c;gx.lineWidth=6;gx.beginPath();gx.ellipse(G.x,G.y,23,15,0,0,7);gx.stroke();
     box(8,8,344,62,'#111');box(12,12,336,54,'#2c3038');for(let i=0;i<14;i++)box(64+i*19,24,15,30,i<Math.round(q*14)?(rood?'#ff6a5a':i>11?'#59d96b':i>5?'#ffe14d':'#9fb4c8'):'#444a55');txt2(rood?'🥫':'📡',36,50,28);
-    const op=q>.84&&!rood;box(60,492,240,52,'#111');box(64,496,232,44,op?'#4fb83a':'#8a6038');box(64,496,232,5,'rgba(255,255,255,.3)');txt('⛏️ Graven',180,527,24,op?'#fff':'#e8d8b8');};
+    if(GM&&G.time){const ov=Math.max(0,Math.ceil(G.time-GM.el));box(276,74,76,32,'#111');box(279,77,70,26,ov<11?'#c8392e':'#2c3038');txt('⏱ '+ov,314,97,19);}if(G.vb){const r=regels(G.vb[0],28),h=r.length*22+14;box(14,112,332,h,'#111');box(17,115,326,h-6,'#fff8e0');gx.font='900 16px monospace';gx.textAlign='center';gx.fillStyle='#2a2140';r.forEach((l,i)=>gx.fillText(l,180,136+i*22));}const op=q>.84&&!rood;box(60,492,240,52,'#111');box(64,496,232,44,op?'#4fb83a':'#8a6038');box(64,496,232,5,'rgba(255,255,255,.3)');txt('⛏️ Graven',180,527,24,op?'#fff':'#e8d8b8');};
   return G;
 }
 
@@ -5881,7 +5890,7 @@ const OOGPL=[20,31,36,8,6];
 /* ----- VERSTOPPERTJE IN DE PIRAMIDE (3 t/m 6): een dier kruipt in een pot en de potten husselen. In welke zit hij? ----- */
 function potten(L){
   const kl=lft()<5,n=XL<5?3:4,G={score:0,max:kl?4:5,time:0,t:0,ph:'kruip',w:1.9,p:[],ws:null,q:'Kijk goed in welke pot hij kruipt!'},DIER=['bunny','chicken','fox','penguin','turtle','pig','crab','parrot'],X=i=>GW/n*(i+.5),Y=392;
-  const nieuw=()=>{G.d=pick(DIER.filter(d=>d!==G.d));G.p=Array.from({length:n},(_,i)=>({pl:i,x:X(i),open:0,c:['#c9653a','#d99a2b','#4f8fb8','#8a5fb0'][i]}));G.in=ri(0,n-1);G.ph='kruip';G.w=kl?2.4:1.9;G.wn=kl?2+Math.floor(XL/3):2+Math.round(XL*.75);G.q='Kijk goed in welke pot hij kruipt!';};nieuw();
+  const nieuw=()=>{G.d=pick(DIER.filter(d=>d!==G.d));G.p=Array.from({length:n},(_,i)=>({pl:i,x:X(i),open:0,c:'#3f86d8'}));G.in=ri(0,n-1);G.ph='kruip';G.w=kl?2.4:1.9;G.wn=kl?2+Math.floor(XL/3):2+Math.round(XL*.75);G.q='Kijk goed in welke pot hij kruipt!';};nieuw();
   const wissel=()=>{const a=ri(0,n-1);let b;do{b=ri(0,n-1);}while(b===a);const A=G.p.find(p=>p.pl===a),B=G.p.find(p=>p.pl===b);G.ws={A,B,a,b,t:0,d:Math.max(.3,(kl?1.05:.85)-XL*.05)};beep(240+ri(0,4)*40,.07,'triangle',.05);};
   G.step=dt=>{G.t+=dt;G.w-=dt;if(G.ph==='kruip'){if(G.w<=0){G.ph='hussel';ding(2);wissel();}}
     else if(G.ph==='hussel'){const w=G.ws;w.t+=dt;const q=Math.min(1,w.t/w.d),e=q*q*(3-2*q);w.A.x=X(w.a)+(X(w.b)-X(w.a))*e;w.B.x=X(w.b)+(X(w.a)-X(w.b))*e;w.A.y=-Math.sin(q*3.14)*34;w.B.y=Math.sin(q*3.14)*26;if(q>=1){w.A.pl=w.b;w.B.pl=w.a;w.A.y=w.B.y=0;if(--G.wn>0)wissel();else{G.ph='kies';G.q='Waar is hij? Tik op de pot!';ding(5);}}}
@@ -6219,13 +6228,16 @@ const RAADK=[
 ['brug','De wiebelbrug',['bo','ida','mo'],`De brug wiebelt. Bo kan hem maken. Maar hij wiebelt ook wel heel leuk!`,[[`🔨 Maak hem stevig`,`Klop klop klop! Nu kan zelfs de kameel eroverheen. Hij doet het wel tien keer.`,{bo:9,mo:5,ida:3}],[`〰️ Laat hem wiebelen`,`Ida glijdt, Mo gilt, en iedereen wil nog een keer. Er staat nu een rij!`,{ida:9,mo:3,bo:3}],[`🌈 Verf hem als een regenboog`,`Nu is het de mooiste brug van Kubusland. Bo heeft nog steeds verf in zijn haar.`,{bo:5,ida:5,mo:7}]]],
 ['koekjes','De laatste koek',['pim','hana','finn'],`Er ligt nog één koek. Hij is groot, met chocola. Iedereen kijkt ernaar. Wat doen we?`,[[`🍪 In stukjes delen`,`Hana snijdt hem heel precies. Iedereen heeft evenveel. En de kruimels zijn voor de vogels.`,{hana:9,finn:5,pim:4}],[`🧁 Nieuwe bakken!`,`Jullie bakken er honderd. Finn draagt de bak. Pim zit in de bak.`,{pim:9,finn:5,hana:4}],[`🎲 Wie het langst stil is`,`Finn wint. Hij zegt al jaren niks. Hij geeft de koek aan jou!`,{finn:9,pim:4,hana:4}]]]];
 DRAMA.forEach(d=>{if(d[5])d[5]=12;});
-const raadVan=()=>{if(!S||S.m<12)return null;const L=boosKan()?DRAMA:RAADK,R=raadStand(),mag=d=>(!d[5]||lft()>=d[5])&&d[2].every(id=>S.npcs[id]),D=L.find(d=>d[0]===R.n&&mag(d));if(D&&!R.af)return D;
-  if(R.tel>=RAADMAX||now()<(R.tn||0))return null;const kan=L.filter(mag);if(!kan.length)return null;let v=kan.filter(d=>!R.g.includes(d[0]));if(!v.length){R.g=R.g.slice(-Math.floor(kan.length*.6));v=kan.filter(d=>!R.g.includes(d[0]));}R.n=pick(v)[0];R.af=0;return L.find(d=>d[0]===R.n);};
-const raadOpen=()=>{const D=raadVan();return!!(D&&!S.dr.af);};
+const raadKan=()=>!!S&&S.m>=12&&lft()>=9;   // de dorpsraad begint bij 9 jaar
+const raadVan=()=>{if(!raadKan())return null;const L=boosKan()?DRAMA:RAADK,R=raadStand(),mag=d=>(!d[5]||lft()>=d[5])&&d[2].every(id=>S.npcs[id]),D=L.find(d=>d[0]===R.n&&mag(d));if(D&&raadBezig===D[0])return D;
+  if(R.tel>=RAADMAX||now()<R.tn||now()<raadStart+RAADRUST)return null;if(D&&!R.af)return D;const kan=L.filter(mag);if(!kan.length)return null;let v=kan.filter(d=>!R.g.includes(d[0]));if(!v.length){R.g=R.g.slice(-Math.floor(kan.length*.6));v=kan.filter(d=>!R.g.includes(d[0]));}R.n=pick(v)[0];R.af=0;return L.find(d=>d[0]===R.n);};
+const raadOpen=()=>{raadBezig='';const D=raadVan();return!!(D&&!S.dr.af);};
 const VOOR=[k=>`Ik zeg: ${k}. En ik zeg het maar één keer.`,k=>`${k}. Ik heb er de hele nacht over nagedacht. Nou ja, een half uur.`,k=>`Iedereen met verstand kiest ${k}. Ik kijk niemand aan.`,k=>`${k}! Ik had al een bordje gemaakt.`,k=>`Ik hoef er niet over na te denken. ${k}.`],VOORK=[k=>`Ik kies ${k}!`,k=>`${k}! Dat lijkt me zo leuk!`,k=>`Mag het ${k} worden? Alsjeblieft?`],
  ERBIJ=['Ik ben het met iedereen eens. Vooral met mezelf.','Ik kwam voor de koekjes. Er zijn geen koekjes.','Ik stem blanco. Dat is ook een mening. Een luie.','Wacht, gaat dit over gisteren?','Ik heb hier een lijst met bezwaren. Het is een boodschappenlijst. Maar toch.','Ik vind het allemaal prima, zolang het niet in mijn tuin is.','Mag ik ook iets zeggen? Nee? Goed. Dan zeg ik niks.','Dit is precies waarom ik alleen woon.'],ERBIJK=['Ik vind alles leuk!','Ik doe met jou mee!','Poeh, moeilijk kiezen hoor.','Ik stem voor allemaal!'];
 function drama(){
   const D=raadVan(),vol=boosKan();if(!D||S.dr.af){toast(S.m<12?'De dorpsraad komt later in het verhaal.':raadWeer());return;}
+  /* zodra hij opengaat telt hij mee en loopt de klok. Dicht zonder stemmen: dan komt dit onderwerp de volgende keer terug */
+  S.dr.tl=now();S.dr.tn=S.dr.tl+RAADW;S.dr.tel=(S.dr.tel||0)+1;raadBezig=D[0];save();raadKnop.style.display='none';
   const [k,t,wie,tx,K]=D,kort=s=>s.replace(/^[^\w"]+\s/,'').replace(/[!."]+$/,'').replace(/^"/,''),lv=id=>K.map((o,i)=>[o[2][id]||0,i]).sort((a,b)=>b[0]-a[0])[0][1];
   const rest=Object.keys(S.npcs).filter(id=>!wie.includes(id)&&NPCS[id]).sort(()=>Math.random()-.5).slice(0,2),EM=vol?['boos','schrik','plaag']:['blij','lach','denk'];
   const body=showWin('🎭 Dorpsraad');body.append(el(`<div class="card raadk"><b>${t}</b></div>`),el(`<div class="card row raadr">${wie.map((id,i)=>`<span>${kop(id,emoVan('',EM[i]),'x'.repeat(30+i*22))}<small>${NAAM(id)}</small></span>`).join('')}</div>`),el(`<div class="card" style="font-size:16px;line-height:1.45">${tx}</div>`));zeg(tx);
@@ -6235,7 +6247,7 @@ function drama(){
     rest.slice(0,1).forEach(id=>{const z=pick(vol?ERBIJ:ERBIJK);G.append(el(`<div class="card">${kop(id,'koel'===rust(id)?'koel':vol?'neutraal':'blij',z,1)}<span><b>${NAAM(id)}</b><br>${z}</span></div>`));});
     q.append(el(`<div class="card row" style="font-size:15px">Het staat ${tel.join(' - ')}. Jouw stem beslist!</div>`));
     K.forEach(([w,af,E],i)=>{const b=btn(`<span class="raads"><span>${w}</span><span>${st.filter(s=>s[1]===i).map(s=>npcPic(s[0],'blij')).join('')}</span></span>`,'big nospk praat',()=>kies(i));b.setAttribute('aria-label',w);q.append(b);});};
-  const kies=i=>{const [w,af,E]=K[i];sfx.pop();badumtss();S.dr.af=1;S.dr.tel=(S.dr.tel||0)+1;S.dr.tn=now()+RAADW;if(!S.dr.g.includes(k))S.dr.g.push(k);const q=showWin('🎭 '+t);q.append(el(`<div class="card" style="font-size:14px;background:#5a7a9a">Jij stemt: ${w}</div>`),el(`<div class="card" style="font-size:16px;line-height:1.5">${af}</div>`));zeg(af);const r=el('<div class="raadm"></div>');
+  const kies=i=>{const [w,af,E]=K[i];sfx.pop();badumtss();S.dr.af=1;if(!S.dr.g.includes(k))S.dr.g.push(k);const q=showWin('🎭 '+t);q.append(el(`<div class="card" style="font-size:14px;background:#5a7a9a">Jij stemt: ${w}</div>`),el(`<div class="card" style="font-size:16px;line-height:1.5">${af}</div>`));zeg(af);const r=el('<div class="raadm"></div>');
     Object.entries(E).forEach(([id,n])=>{const o0=vol?boosN(id):0;if(n>0){if(vol&&boosheid(id))boosPlus(id,-n*2);bandPlus(id,n,0,t.toLowerCase());}else{boosPlus(id,-n);band(id).p=Math.max(0,(band(id).p||0)-3);GNA[id]='boos';}const e=n>=9?'lach':n>0?'blij':n<-17?'woest':'boos';r.append(el(`<div class="card">${kop(id,e,'x'.repeat(40),1)}<span><b>${NAAM(id)}</b><br><b style="color:${n>0?'#8dffb8':'#ff9d93'}">${n>0?n>=9?'is dolblij met jou':'vindt het prima':vol&&boosN(id)>o0?BNAAM[boosN(id)][0]+' is nu '+BNAAM[boosN(id)][1].toLowerCase():'moppert op je'}</b></span></div>`));});
     S.stars+=3;save();raadTik();q.append(r,el(`<div class="card row" style="font-size:14px">⭐ +3 • ${raadWeer()}</div>`),btn(vol?'👍 Zo gaat dat hier':'👍 Leuk!','big green',closeMenu));};
 }
@@ -6243,7 +6255,7 @@ const badumtss=()=>{beep(190,.1,'triangle',.12);setTimeout(()=>beep(150,.1,'tria
 /* eigen knop in beeld, alleen als er iets te stemmen valt */
 const raadKnop=el('<button class="mc" id="raadKnop" aria-label="Dorpsraad">🎭</button>');$('wrap').append(raadKnop);raadKnop.onclick=()=>{sfx.pop();drama();};
 const raadTik=()=>{raadKnop.style.display=S&&!gv&&raadOpen()&&getComputedStyle(spelKnop).display!=='none'?'block':'none';};setInterval(()=>{try{raadTik();}catch(e){}},1500);
-{const oud=vriendMenu;vriendMenu=function(){oud();if(S.m<12)return;const o=raadOpen(),b=btn(o?'🎭 Dorpsraad: er valt iets te stemmen!':`🎭 Dorpsraad: ${raadStand().tel>=RAADMAX?'morgen':'straks'} weer`,'big '+(o?'gold':'off'),drama);$('menuBody').prepend(b);};}
+{const oud=vriendMenu;vriendMenu=function(){oud();if(!raadKan())return;const o=raadOpen(),b=btn(o?'🎭 Dorpsraad: er valt iets te stemmen!':`🎭 Dorpsraad: ${raadStand().tel>=RAADMAX?'morgen':'straks'} weer`,'big '+(o?'gold':'off'),drama);$('menuBody').prepend(b);};}
 
 /* ===== SAMEN IETS DOEN (was: Op pad). Eerst uitleg, daarna drie momenten waarop jij kiest ===== */
 samenMenu=function(id){
@@ -6486,10 +6498,11 @@ function brengMe(){
   if(g.kind==='wait'){const r=running().find(r=>r[2]===g.end&&r[5]);r?waitMenu(r[0],r[1],r[2],r[3],r[5]):clockMenu();return;}
   const p=guidePoint();if(p)loopNaar(p);
 }
-const heenKnop=el('<button class="mc" id="heenKnop" aria-label="Breng me naar mijn missie"></button>');$('wrap').append(heenKnop);heenKnop.onclick=()=>{sfx.pop();brengMe();};
+const heenKnop=el('<button class="mc" id="heenKnop" aria-label="Breng me naar mijn missie"></button>');$('wrap').append(heenKnop);heenKnop.onclick=()=>{sfx.pop();if(bouwWacht())bouwHelp();else brengMe();};
 let heenH='';
 /* ligt het doel in een andere wereld of in je boek? Dan staat de pijl rechtsonder, met erbij waar hij heen gaat */
 function heenTik(){
+  const bw=slot!==null&&S&&!gv&&!bz&&!placing&&!GM&&!HU&&bouwWacht();if(bw){const h='<span>🔨 Help mee bouwen!</span>';if(h!==heenH){heenKnop.innerHTML=heenH=h;heenKnop.style.display='flex';}heenKnop.style.bottom=cam.los?'64px':'8px';return;}
   const a=pijlAan()&&!roadWait(),g=a?guide:{},naam=g.kind==='map'&&ZONES[g.zone]?'Naar '+['de Weide','het Bos','het Strand','de Grot','de Woestijn','de Sneeuw','de Boerderij','de Wolken','de Bloesem','het Paddenbos'][g.zone]:g.kind==='craft'?'Maak: '+(ITEMS[g.id]?nm(g.id):'in je boek'):'';
   const h=naam?`<span>${naam}</span><svg viewBox="0 0 24 24" width="30" height="30" shape-rendering="crispEdges"><path d="M2 9h10V3h3v3h3v3h3v6h-3v3h-3v3h-3v-6H2z" fill="#111"/></svg>`:'';
   if(h!==heenH){heenKnop.innerHTML=heenH=h;heenKnop.style.display=h?'flex':'none';}
@@ -6592,9 +6605,9 @@ function speelDoor(hand){const M=GM;if(!M||M.ph!=='pauze')return;noOver();M.ph='
 function speelStil(soort){
   const M=GM;if(!M)return;if(M.ph==='pauze'){speelDoor();return;}if(M.ph!=='play')return;M.ph='pauze';gdown=false;sfx.pop();
   const w=over(`<div class="gt">${soort==='uitleg'?'❓ '+M.D.t:'⏸ Pauze'}</div>`);
-  if(soort==='uitleg'){const t=M.G.q&&M.G.q!==M.D.help?`${M.D.help}<br><br><b style="color:#ffe14d">${M.G.q}</b>`:M.D.help;w.append(el(`<div class="card" style="font-size:17px;line-height:1.45">${t}</div>`));if(M.hpM)w.append(el('<div class="card" style="font-size:14px">❤️ Een fout kost een hartje. Zijn ze op, dan is de ronde voorbij.</div>'));if(M.G.hint)w.append(btn('👆 Doe het even voor','big gold',()=>speelDoor(1)));}
+  if(soort==='uitleg'){const t=M.G.q&&M.G.q!==M.D.help?`${M.D.help}<br><br><b style="color:#ffe14d">${M.G.q}</b>`:M.D.help;w.append(el(`<div class="card" style="font-size:17px;line-height:1.45">${t}</div>`));if(M.hpM)w.append(el('<div class="card" style="font-size:14px">❤️ Een fout kost een hartje. Zijn ze op, dan is de ronde voorbij.</div>'));if(M.g==='shop')w.append(btn(M.G.telmee?'🔢 Tel met me mee (kost 15 punten)':'👆 Doe het even voor (kost 15 punten)','big gold',()=>{const q=Math.min(M.pts,15);M.pts-=q;M.sch=(M.sch||0)+15-q;speelDoor(M.G.telmee?0:1);if(M.G.telmee)M.G.telmee();}));else if(M.G.hint)w.append(btn('👆 Doe het even voor','big gold',()=>speelDoor(1)));}
   else w.append(el('<div class="card" style="font-size:17px;text-align:center">Alles staat stil. Neem je tijd.</div>'));
-  w.append(btn('▶ Verder spelen','big green',()=>speelDoor()));if(soort!=='uitleg')w.append(btn('❓ Uitleg','big',()=>{M.ph='play';speelStil('uitleg');}),btn('👋 Stoppen','big red',closeGame));
+  w.append(btn('▶ Verder spelen','big green',()=>speelDoor()));if(soort!=='uitleg')w.append(btn('❓ Uitleg','big',()=>{M.ph='play';speelStil('uitleg');}),btn('🏆 Scorebord','big',()=>scoreBoard(true)),btn('👋 Stoppen','big red',closeGame));
 }
 pzBtn.onclick=()=>speelStil('pauze');vrBtn.onclick=()=>{if(stilKan()||GM&&GM.ph==='pauze')speelStil('uitleg');};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&stilKan())speelStil('pauze');});
@@ -7165,9 +7178,10 @@ ERBIJK.push('Mag ik ook een koekje?','Ik zit heel stil. Zie je dat?','Ik vind jo
 const RAADO=['Hana slaat met een lepel op de theepot. De raad is begonnen.','Iedereen is er. Alleen het punt op de agenda nog niet.','Bo heeft een hamer meegenomen om stilte te vragen. Het is een grote hamer.','De banken staan in een kring. Iemand zit op de verkeerde. Er wordt gezucht.','De notulen van vorige keer zijn opgegeten. De geit kijkt weg.','Het regent, dus iedereen zit dicht op elkaar. Dat helpt niet.','Er is koffie. De koffie is op. Dat is punt één.','Vera doet de deur op slot. "Voor de gezelligheid," zegt ze.','Er wordt eerst een minuut stilgezeten. Het worden er vier. Niemand durft te beginnen.','Zora heeft kaarsen neergezet. Het is klaarlichte dag.','De kat heeft de beste stoel. Daar wordt niet over gestemd.','Mo houdt zijn hand al omhoog voordat iemand iets heeft gevraagd.'],
  RAADOK=['Tingeling! Iedereen komt naar het plein.','Iedereen zit in een kring. De eend ook.','Kom er maar bij zitten! Er is limonade.','Bas blaast op een toeter. Het begint!','Alle handen omhoog. En weer omlaag. Goed zo!','Pim zit vooraan. Anders ziet hij niks.'];
 /* vijf keer per echte dag, met een half uur ertussen. Een onderwerp komt pas terug als je vrijwel alles hebt gehad */
-const RAADMAX=5,RAADW=18e5;
-const raadStand=()=>{const d=S.dr=S.dr||{k:'',n:'',g:[]};d.g=d.g||[];if(d.dag!==dagKey()){d.dag=dagKey();d.tel=0;}return d;};
-const raadWeer=()=>{const d=raadStand(),r=RAADMAX-(d.tel||0);if(r<=0)return'Morgen is er weer een dorpsraad.';const t=new Date(Math.max(now(),d.tn||0)),u=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');return t.getDate()!==new Date(now()).getDate()?'Morgen is er weer een dorpsraad.':`Vanaf ${u} is er weer een. Vandaag nog ${r} keer.`;};
+/* hooguit 3 per echte dag, met minstens 6 echte uren ertussen. Het tijdstip (tl) staat in de save, dus opnieuw opstarten helpt niet. Na het opstarten blijft het ook altijd eerst 10 minuten rustig */
+const RAADMAX=3,RAADW=6*36e5,RAADRUST=6e5;let raadStart=0,raadWie=null,raadBezig='';
+const raadStand=()=>{const d=S.dr=S.dr||{k:'',n:'',g:[]};d.g=d.g||[];if(d.tl===undefined)d.tl=d.tn?d.tn-18e5:0;if(d.tl>now())d.tl=now();d.tn=d.tl?d.tl+RAADW:0;if(raadWie!==S){raadWie=S;raadStart=now();raadBezig='';}if(d.dag!==dagKey()){d.dag=dagKey();d.tel=0;}return d;};
+const raadWeer=()=>{const d=raadStand(),r=RAADMAX-(d.tel||0);if(r<=0)return'Morgen is er weer een dorpsraad.';const t=new Date(Math.max(now(),d.tn||0,raadStart+RAADRUST)),u=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');return t.getDate()!==new Date(now()).getDate()?'Morgen is er weer een dorpsraad.':`Vanaf ${u} is er weer een. Vandaag nog ${r} keer.`;};
 
 /* ===== BEHANG, VLOEREN en eerst vragen voor je iets maakt ===== */
 const P_=(g,c,L)=>L.forEach(([x,y,w=1,h=1])=>pr(g,x,y,w,h,c));
@@ -7252,6 +7266,241 @@ verfMenu=function(){
 
 /* versies voor onder de 5 bestaan niet meer */
 for(const g in ALT)ALT[g]=ALT[g].filter(v=>v.max>=5).map(v=>v.min<5?{...v,min:5}:v);
+
+/* ===== SLINGEREN (was: hout hakken): zwaai aan een slingerplant, laat op tijd los en pak de volgende =====
+   De afstand tot de volgende slingerplant wordt uitgerekend: er is altijd een moment waarop het lukt, en dat moment wordt per niveau korter. */
+function slingeren(L){
+  const kl=lft()<6,kind=lft()<9,TOP=34,GR=kind?470:560,W=kl?1.35:kind?1.5:1.62+XL*.05,A=kl?.82:.92,RK=kl?46:kind?38:30,DOEL_=kl?.34:kind?.28:Math.max(.13,.25-XL*.012);
+  const G={score:0,max:kl?10:kind?13:16+Math.round(XL*.7),time:streng()?100:0,t:0,v:[],i:0,fa:0,ph:'hang',cam:-90,w:0,x:0,y:0,vx:0,vy:0,it:[],uil:null,op:0,reeks:0,zw:0,q:'Tik om los te laten. Pak de volgende slingerplant!'};
+  const hoek=(v,f)=>A*Math.sin(f),hand=(v,h)=>[v.x+v.l*Math.sin(h),TOP+v.l*Math.cos(h)];
+  const los=(v,f)=>{const h=hoek(v,f),hv=A*W*Math.cos(f),[x,y]=hand(v,h);return{x,y,vx:v.l*hv*Math.cos(h)*1.06,vy:-v.l*hv*Math.sin(h)-(kind?78:64)};};
+  const raakt=(v,x,y,r=RK)=>{const h=v.r||0,a=TOP+v.l*.38,b=TOP+v.l+14;return y>a&&y<b&&Math.abs(v.x+(y-TOP)*Math.tan(h)-x)<r;};
+  /* lukt het als je nu loslaat? */
+  const lukt=(v,f,n)=>{const p=los(v,f);if(p.vx<=0)return false;for(let t=0;t<1.6;t+=1/40){p.vy+=GR/40;p.x+=p.vx/40;p.y+=p.vy/40;if(raakt(n,p.x,p.y,RK*.8))return true;if(p.y>452)return false;}return false;};
+  const deel=(v,n)=>{if(lukt(v,.12,n)||lukt(v,-.2,n))return 0;let g=0;for(let i=0;i<24;i++)if(lukt(v,-1.57+3.14*(i+.5)/24,n))g++;return g/24;};
+  const nieuw=()=>{const a=G.v[G.v.length-1];if(!a){G.v.push({x:0,l:200,r:0});return;}const l=kind?200:ri(170,232);let best=null;for(let d=150;d<420;d+=6){const n={x:a.x+d,l,r:0},q=deel(a,n);if(q<.08)continue;const s=Math.abs(q-DOEL_)-(d>170?.02:0);if(!best||s<best.s)best={s,n};}const n=best?best.n:{x:a.x+180,l:200,r:0};if(!kind&&XL>3.5&&G.v.length>2&&Math.random()<.2+XL*.02)n.rot=Math.max(2.4,4.6-XL*.2);G.v.push(n);
+    const m=(a.x+n.x)/2;if(G.v.length>2){const r=Math.random();if(r<.62)G.it.push({x:m+ri(-14,14),y:ri(150,205),k:r<.1?'goud':r<.36?'wood':'honey'});}};
+  for(let i=0;i<4;i++)nieuw();
+  const pak=i=>{const v=G.v[i],nw=i>G.i;G.i=i;G.ph='hang';G.ht=0;G.zw=0;G.fa=Math.asin(clamp((G.x-v.x)/v.l/1.0,-A,A)/A*.98);v.hg=v.rot||0;ding(Math.min(12,2+G.score));boom(G.x,G.y,['#8fbf5a','#dff5c0'],8,.6);if(nw){G.reeks++;good(G,G.x-G.cam,G.y+60,1);if(G.snel){G.pts=(G.pts||0)+Math.round(8*XL);if(G.reeks>1)pop(180,150,pick(['In één zwaai!','Soepel!','Vloeiend!']),'#8dffb8',26);}while(G.v.length<i+4)nieuw();}};
+  const val=z=>{G.ph='plof';G.w=kl?.8:1;G.reeks=0;G.y=470;ruis(.2,.12,1400);boom(clamp(G.x-G.cam,30,330),456,['#4f8a3a','#7cb85a','#c98a3a'],20,1);oops(G,clamp(G.x-G.cam,70,290),400,z);};
+  G.tap=()=>{if(G.ph!=='hang'||G.ht<.12)return;const v=G.v[G.i],p=los(v,G.fa);Object.assign(G,p);G.ph='vlieg';G.snel=G.zw<1;glij(300,620,.22,'triangle',.05);};
+  const pakSpul=(x,y)=>{G.it=G.it.filter(o=>{if(Math.hypot(o.x-x,o.y-y)>42)return o.x>G.cam-60;const g=o.k==='goud';G.pts=(G.pts||0)+Math.round((g?25:8)*XL);ding(g?10:7);boom(o.x-G.cam,o.y,g?'#ffe14d':'#fff2b0',12);if(g)pop(180,200,'Gouden eikel!','#ffe14d',26);return false;});};
+  G.step=dt=>{G.t+=dt;G.v.forEach((v,i)=>{if(i!==G.i||G.ph!=='hang')v.r=Math.sin(G.t*1.1+i*1.7)*(kind?.02:.05);});
+    const v=G.v[G.i];
+    if(G.ph==='hang'){const f0=G.fa;G.ht+=dt;G.fa+=W*dt;if(Math.floor((f0+1.57)/6.283)!==Math.floor((G.fa+1.57)/6.283))G.zw++;v.r=hoek(v,G.fa);[G.x,G.y]=hand(v,v.r);pakSpul(G.x,G.y+30);
+      if(v.hg){v.hg-=dt;if(v.hg<1&&!v.kr){v.kr=1;ruis(.15,.1,900);pop(180,130,'Hij knapt bijna!','#ffb0a0',24);}if(v.hg<=0){v.hg=0;v.kr=0;val(oud18('Knap. Zoals beloofd.','Knap! Dat touw was oud'));}}}
+    else if(G.ph==='vlieg'){G.vy+=GR*dt;G.x+=G.vx*dt;G.y+=G.vy*dt;pakSpul(G.x,G.y+30);
+      if(G.uil&&Math.hypot(G.uil.x-G.x,G.uil.y-G.y-30)<36){G.uil.au=1;val(oud18('De uil had voorrang','Oei, een uil!'));}
+      else{const n=G.v.findIndex((q,i)=>i!==G.i&&i<=G.i+2&&raakt(q,G.x,G.y));if(n>=0)pak(n);else if(raakt(v,G.x,G.y,16)&&G.vx<0)pak(G.i);else if(G.y>440)val(pick(kind?['Plof! In de blaadjes','Zachte landing!','Hihi, blaadjes!']:['Plof! In de bladeren','Te vroeg','Te laat']));}}
+    else if((G.w-=dt)<=0){G.ph='hang';G.ht=0;G.zw=0;G.fa=-1.2;v.hg=v.rot||0;v.kr=0;}
+    /* een uil op doortocht */
+    if(!kind&&XL>2.5){if(!G.uil){if((G.un=(G.un??5)-dt)<=0){const a=G.v[G.i+1],b=G.v[G.i+2];if(a&&b)G.uil={x:(a.x+b.x)/2,y:-20,t:0};G.un=Math.max(3.5,8-XL*.4);}}else{const u=G.uil;u.t+=dt;u.y=u.au?u.y-260*dt:60+Math.abs(Math.sin(u.t*.9))*190;if(u.t>9||u.x<G.cam-40||u.y<-60)G.uil=null;}}
+    const doel=(G.ph==='plof'?v.x:Math.max(v.x,G.ph==='vlieg'?G.x-30:v.x))-118;G.cam+=(doel-G.cam)*Math.min(1,dt*4.2);};
+  G.hint=()=>{if(G.ph!=='hang'||G.ht<.14)return null;const v=G.v[G.i],n=G.v[G.i+1];return lukt(v,G.fa,n)&&lukt(v,G.fa+W*.07,n)&&!(G.uil&&!G.uil.au&&G.uil.x>v.x&&G.uil.x<n.x&&G.uil.y>90)?{x:180,y:330}:null;};G.rest=()=>({x:180,y:330});
+  const X=x=>x-G.cam;
+  G.draw=()=>{box(0,0,GW,GH,'#7fb58a');const B=480+2*EX,w0=-EX-60;for(let i=0;i<B/74+1;i++){const x=w0+(((i*74-G.cam*.3)%(B+74))+B+74)%(B+74);fill('log',x,0,20,470,20);}box(-EX,0,GW+2*EX,470,'rgba(40,90,66,.5)');for(let i=0;i<B/130+1;i++){const x=w0+(((i*130-G.cam*.6)%(B+130))+B+130)%(B+130);fill('log',x,0,34,470,34);box(x,0,34,470,'rgba(14,50,34,.35)');}
+    fill('g1',-EX,466,GW+2*EX,100);for(let i=0;i<B/40+1;i++){const x=w0+(((i*40-G.cam)%(B+40))+B+40)%(B+40);box(x,452+(i%3)*5,34,22,['#c98a3a','#8fae4a','#b0602c'][i%3]);box(x+4,452+(i%3)*5,18,6,'rgba(255,255,255,.18)');}
+    /* slingerplanten */
+    G.v.forEach((v,i)=>{const x=X(v.x);if(x<-EX-160||x>GW+EX+160)return;const h=v.r||0,n=Math.round(v.l/13),kn=v.kr&&i===G.i?Math.sin(G.t*50)*2:0;for(let j=0;j<=n;j++){const d=j*13,px=x+Math.sin(h)*d+kn,py=TOP+Math.cos(h)*d;box(px-4,py-7,8,15,v.rot?(j%2?'#9a7a4a':'#7d6038'):(j%2?'#5f9a3c':'#4c8230'));if(j%4===2&&!v.rot){box(px+(j%8===2?4:-12),py-3,8,5,'#8fd05a');}}const ex=x+Math.sin(h)*v.l,ey=TOP+Math.cos(h)*v.l;box(ex-7,ey-4,14,14,v.rot?'#6b4e2a':'#3f6e28');if(i===G.i+1&&G.ph!=='plof'){gx.globalAlpha=.35+.25*Math.sin(G.t*5);box(ex-13,ey-10,26,26,'#fff');gx.globalAlpha=1;box(ex-7,ey-4,14,14,v.rot?'#6b4e2a':'#3f6e28');}});
+    for(let i=0;i<B/48+1;i++){const x=w0+(((i*48-G.cam)%(B+48))+B+48)%(B+48);blok('leafdark',x,-14+(i%2)*6,50,44);}
+    G.it.forEach(o=>{const x=X(o.x),y=o.y+Math.sin(G.t*4+o.x)*4;if(o.k==='goud'){box(x-11,y-6,22,22,'#ffd23f');box(x-14,y-14,28,10,'#a8761e');box(x-2,y-20,5,7,'#a8761e');}else it(o.k,x,y,38);});
+    /* korte stippellijn voor de jongsten: zo ver vlieg je ongeveer */
+    if(kind&&G.ph==='hang'&&Math.cos(G.fa)>.1){const p=los(G.v[G.i],G.fa);for(let i=1;i<=7;i++){const t=i*.07;box(X(p.x+p.vx*t)-3,p.y+p.vy*t+GR*t*t/2+20,6,6,`rgba(255,255,255,${.75-i*.08})`);}}
+    if(G.uil){const u=G.uil,x=X(u.x),y=u.y,f=Math.sin(G.t*14)*9;box(x-15,y-14,30,30,'#8a6a48');box(x-11,y-8,9,9,'#fff');box(x+2,y-8,9,9,'#fff');box(x-8,y-6,5,5,'#111');box(x+4,y-6,5,5,'#111');box(x-3,y+1,6,5,'#ffb52e');box(x-32,y-4+f,18,9,'#6d4d32');box(x+14,y-4+f,18,9,'#6d4d32');}
+    /* jij, hangend aan je handen */
+    const h=G.ph==='hang'?(G.v[G.i].r||0):G.ph==='vlieg'?clamp(-G.vx*.0011,-.5,.5):0,x=X(G.x),y=G.y,c=ME().shirt||'#3f86e0',hd=ME().skin||'#e8b48a';
+    if(G.ph==='plof')sp(ikS(Math.floor(G.t*10)%4,0),clamp(x,30,330),478+Math.abs(Math.sin(G.w*6))*-10,2.5);
+    else{gx.save();gx.translate(x,y);gx.rotate(-h*.8);sp(ikS(G.ph==='vlieg'?Math.floor(G.t*14)%4:0,0),0,118,2.5);[-1,1].forEach(s=>{box(s*9-4,-2,8,46,c);box(s*9-5,-9,10,10,hd);});gx.restore();}
+    if(!G.score&&G.t<9)txt('Tik om los te laten',180,520,20,'#fff');};
+  return G;
+}
+Object.assign(GAMES.chop,{t:'Slingeren',k:1,help:'Je zwaait aan een slingerplant. Tik om los te laten en pak de volgende! Laat los als je naar voren zwaait.',make:slingeren});
+if(ALT.chop)delete ALT.chop;
+Object.assign(GRAP18L,{chop:[`Loslaten is een kunst. Vasthouden ook. Kies op tijd.`,`Finn knoopt de touwen zelf. Hij oefent nog met knopen.`]});
+Object.assign(LEVEN,{chop:7});Object.assign(KLANK,{chop:'plop'});TALSP.chop='moed';
+zetG('chop','Slingeren door het bos. Loslaten is het makkelijke deel. Landen moeten we nog oefenen.');
+
+/* ===== KRAK IN SLAAP ZINGEN =====
+   Je staat bij de microfoon en zingt op de maat. Ineens wordt Krak onrustig en vliegt alles door de kamer: rennen!
+   Zijn eigen knuffels wil je pakken (daar wordt hij slaperig van), een tomaat, sok of kei wil je ontwijken. Raak is even stilstaan. Daarna terug naar de microfoon. */
+function zingSlaap(L){
+  const kl=lft()<6,kind=lft()<9,Y=486,MX=180,NT=[262,294,330,349,392,440],R=kl?44:kind?36:Math.max(20,31-XL),V=kl?92:kind?112:132+XL*7,NG=kl?1.25:kind?1.02:Math.max(.56,.9-XL*.03),LP=kind?300:285,ST=kl?.9:kind?1.1:1.35;
+  const G={score:0,max:kind?2:3,time:0,t:0,x:MX,tx:MX,s:0,n:[],g:[],nn:.5,ni:0,ph:'zing',pt:0,tot:ri(kl?5:4,8),gedaan:0,op:0,au:0,vrij:0,sl:0,mond:0,q:'Zing! Tik als de noot in de ring is'};
+  const KNF=['bunny','penguin','chicken','pig'],ga=(ph,q)=>{G.ph=ph;G.pt=0;G.q=q;};
+  const inslaap=()=>{G.s=1;G.n=[];G.g=[];G.sl=3.9;G.dr=droomZegt();ga('slaap','Sst, hij slaapt!');good(G,180,330);};
+  const erbij=q=>{G.s=clamp(G.s+q,0,1);if(G.s>=1)inslaap();};
+  const zing=()=>{const n=G.n.filter(n=>!n.ok&&Math.abs(n.x-MX)<R+8).sort((a,b)=>Math.abs(a.x-MX)-Math.abs(b.x-MX))[0];if(!n){if(!kind){G.s=Math.max(0,G.s-.02);}beep(140,.12,'sawtooth',.04);if(!(G.vls>G.t)){G.vls=G.t+1.2;pop(MX,330,kind?'Wacht op de noot':'Vals!','#ffd0c8',20);}return;}
+    const d=Math.abs(n.x-MX),top=d<R*.4;n.ok=1;G.mond=.25;toonNu(NT[n.i],.5,'triangle',.14);toonNu(NT[n.i]*2,.3,'sine',.04);G.combo=(G.combo||0)+1;G.pts=(G.pts||0)+Math.round((top?8:5)*XL);boom(MX,366,top?'#ffe14d':'#bfe0ff',top?12:6,.5);G.gedaan++;erbij((kl?.085:.06)*(top?1.25:1));};
+  const loop=(x,y)=>{if(G.ph==='gooi'||G.ph==='terug')G.tx=clamp(x,24,336);};
+  G.tap=(x,y)=>{if(G.ph==='zing')zing();else loop(x,y);};G.drag=loop;
+  const gooi=()=>{const goed=Math.random()<(kl?.55:.46),x=goed?ri(30,330):Math.random()<.5?clamp(G.x+ri(-20,20),28,332):ri(28,332),r=Math.random();G.g.push({goed,k:goed?pick(KNF):r<.45?'tomaat':r<.75?'sok':'kei',x,t:0,d:kl?1.5:kind?1.25:Math.max(.85,1.15-XL*.03),lig:0});G.op=.3;ruis(.05,.04,1800);};
+  G.step=dt=>{G.t+=dt;G.pt+=dt;G.op-=dt;G.mond-=dt;G.vrij-=dt;if(G.au>0)G.au-=dt;
+    if(G.ph==='slaap'){const a=G.sl;G.sl-=dt;if(Math.floor(G.sl*1.1)!==Math.floor(a*1.1))glij(70,48,.5,'sawtooth',.05);if(G.sl<=0){G.s=0;G.gedaan=0;G.tot=ri(4,7);shakeT=.25;glij(120,240,.2,'sawtooth',.06);pop(180,180,pick(['Hatsjoe! Wakker.','Hè? Wat? Wie?','Wie deed dat licht aan?']),'#fff',20);G.tx=G.x;ga('terug','Terug naar de microfoon!');}return;}
+    if(G.ph==='zing'){G.x+=(MX-G.x)*Math.min(1,dt*10);if((G.nn-=dt)<=0){G.n.push({x:366,i:LIEDJE[G.ni++%LIEDJE.length]});G.nn=NG*(Math.random()<.18&&!kl?.62:1);}
+      G.n=G.n.filter(n=>{n.x-=V*dt;if(!n.ok&&n.x<MX-R-10&&!n.mis){n.mis=1;G.combo=0;G.gedaan+=.5;}return n.x>-20&&!n.ok;});
+      if(G.gedaan>=G.tot&&G.s<.96){G.n=[];G.g=[];G.gn=.75;G.gt=kl?6:kind?6.5:7;G.tx=G.x;ga('gooi','Rennen! Pak de knuffels, ontwijk de rest');shakeT=.2;glij(260,90,.35,'sawtooth',.09);pop(180,300,pick(['Krak gooit! Rennen!','Wegwezen!','Hij wordt wakker!']),'#ffe14d',28);}}
+    else{if(G.au<=0)G.x+=clamp(G.tx-G.x,-LP*dt,LP*dt);
+      if(G.ph==='gooi'){if((G.gn-=dt)<=0&&G.pt<G.gt){gooi();if(!kind&&XL>3&&Math.random()<.25)gooi();G.gn=kl?1.05:kind?.85:Math.max(.42,.74-XL*.035);}if(G.pt>G.gt&&!G.g.some(g=>!g.lig))ga('terug','Terug naar de microfoon!');}
+      else{if(G.au<=0&&Math.abs(G.x-MX)<24&&(Math.abs(G.tx-MX)<40||kl)){G.gedaan=0;G.tot=ri(kl?5:4,8);G.nn=.35;ga('zing','Zing! Tik als de noot in de ring is');ding(5);}else if(G.pt>5)G.s=Math.max(0,G.s-.03*dt);}
+      G.g=G.g.filter(g=>{g.t+=dt;if(g.t<g.d)return true;
+        if(g.goed){if(!g.lig){g.lig=kl?2.6:kind?2:1.5;beep(300,.05,'sine',.05);}if(G.au<=0&&Math.abs(g.x-G.x)<34){ding(7);boom(g.x,Y-20,'#ffb0d0',14,.7);pop(g.x,Y-80,'Knuffel!','#ffd0e4',20);G.pts=(G.pts||0)+Math.round(10*XL);erbij(kl?.13:.1);return false;}return(g.lig-=dt)>0;}
+        const raak=Math.abs(g.x-G.x)<(kl?22:27)&&G.au<=0&&G.vrij<=0;if(raak){G.au=ST;G.vrij=ST+.7;G.tx=G.x;G.s=Math.max(0,G.s-(kl?.03:.08));shakeT=.2;boom(g.x,Y-40,g.k==='tomaat'?['#e0342a','#ff6a5a']:g.k==='sok'?'#d86a8a':'#8b8b8e',22,1);ruis(.16,.16,700);G.vlek=g.k==='tomaat'?3:0;oops(G,g.x,Y-90,g.k==='tomaat'?pick(['Splets! Je zit vast','Tomaat in je haar!']):g.k==='sok'?'Bah! Een sok op je neus':'Au! Sterretjes');}
+        else{boom(g.x,Y+6,g.k==='tomaat'?'#e0342a':'#6b6b75',8,.5);ruis(.06,.05,600);}return false;});}
+    if(G.vlek>0)G.vlek-=dt;};
+  G.hint=()=>{if(G.ph==='slaap')return null;if(G.ph==='zing')return G.n.some(n=>!n.ok&&Math.abs(n.x-MX)<R*.4)?{x:MX,y:366}:null;if(G.au>0)return null;
+    const s=G.g.filter(g=>!g.goed&&g.d-g.t<.75&&Math.abs(g.x-G.x)<44)[0];if(s){let x=s.x>G.x?s.x-64:s.x+64;if(x<26||x>334)x=s.x+(s.x<180?64:-64);return{x,y:500,drag:1};}
+    if(G.ph==='terug'&&!G.g.length)return{x:MX,y:500,drag:1};const g=G.g.filter(g=>g.goed).sort((a,b)=>Math.abs(a.x-G.x)-Math.abs(b.x-G.x))[0];return g?{x:g.x,y:500,drag:1}:{x:G.ph==='terug'?MX:G.x,y:500,drag:1};};
+  G.draw=()=>{const sl=G.ph==='slaap',gooit=G.ph==='gooi';fill('stone',0,0,GW,500,48);box(0,0,GW,500,'rgba(14,12,40,.62)');for(let i=0;i<9;i++){const h=20+i*37%34;box(i*44-8,0,18,h,'#2b2940');box(i*44-4,h,10,12,'#2b2940');}box(286,46,44,44,'#ffe9a8');box(300,46,30,32,'#2a2744');
+    fill('plank_dark',0,Y+4,GW,90);box(0,Y+4,GW,5,'#c98a3a');
+    /* Krak in bed */const ad=sl?Math.sin(G.t*2.4)*5:gooit?Math.sin(G.t*22)*4:0,K=krakSprite(G.op>0?1:0,'ok',3),kw=K.width*2.5,kh=K.height*2.5,kx=180-kw/2,ky=236-kh+ad;box(50,180,14,92,'#5a3a1c');box(296,180,14,92,'#5a3a1c');gx.drawImage(K,kx,ky,kw,kh);OOGLID(kx,ky,2.5,sl?1:gooit?0:clamp(G.s*1.05-.1,0,.82));box(60,206,240,52,'#4a6ab8');for(let i=0;i<6;i++)for(let j=0;j<2;j++)if((i+j)%2)box(60+i*40,206+j*26,40,26,'#3b57a0');box(60,202+ad*.5,240,9,'#dfe8ff');box(50,256,260,16,'#6b4524');
+    if(sl)[0,1,2].forEach(i=>{const q=(G.t*.45+i*.33)%1;gx.globalAlpha=1-q;txt('Z',262+q*40,130-q*70,18+q*24,'#cfe6ff');gx.globalAlpha=1;});
+    box(66,280,228,16,'#111');box(69,283,222*Math.min(1,G.s),10,sl?'#8dffb8':'#8fb4ff');txt('💤',48,296,20);
+    /* lichtbundel en microfoon */if(!gooit&&!sl){gx.globalAlpha=.16;gx.fillStyle='#fff2b0';gx.beginPath();gx.moveTo(MX-16,300);gx.lineTo(MX+16,300);gx.lineTo(MX+62,Y+14);gx.lineTo(MX-62,Y+14);gx.fill();gx.globalAlpha=1;}
+    const mic=()=>{box(MX+24,Y-54,4,62,'#22242c');box(MX+14,Y+4,24,6,'#22242c');box(MX+12,Y-60,16,5,'#22242c');box(MX+4,Y-67,13,15,'#c8ccd8');box(MX+4,Y-67,13,5,'#fff');};
+    /* de maatbalk: alleen als je zingt */if(G.ph==='zing'){box(0,344,GW,44,'rgba(10,10,30,.7)');box(0,344,GW,3,'#6a78b8');box(0,385,GW,3,'#6a78b8');const r=G.n.some(n=>Math.abs(n.x-MX)<R);gx.strokeStyle=r?'#8dffb8':'#ffe14d';gx.lineWidth=5;gx.strokeRect(MX-R*.8,346,R*1.6,40);G.n.forEach(n=>{const c=KL10[n.i*2%10],x=n.x,y=372;gx.globalAlpha=n.mis?.35:1;box(x-9,y-6,14,11,c);box(x+2,y-28,4,26,c);box(x+6,y-28,8,5,c);gx.globalAlpha=1;});}
+    G.g.filter(g=>g.lig).forEach(g=>{if(g.lig<.6&&Math.floor(G.t*12)%2)return;box(g.x-24,Y+10,48,6,'rgba(255,176,208,.6)');sp(mobSprite(g.k,0),g.x,Y+12,1.9);});
+    const ik=()=>{const au=G.au>0;sp(ikS(au?0:Math.abs(G.tx-G.x)>5&&!sl&&G.ph!=='zing'?Math.floor(G.t*12)%4:0),G.x+(au?Math.sin(G.t*40)*2:0),Y+10,2.5);if(G.mond>0){box(G.x-66,Y-84,38,24,'#fff8e0');box(G.x-28,Y-76,8,7,'#fff8e0');txt('la',G.x-47,Y-66,17,'#fff');}if(G.vlek>0){box(G.x-13,Y-72,26,14,'#e0342a');box(G.x-7,Y-60,6,12,'#c8281e');box(G.x+5,Y-60,4,18,'#c8281e');}if(au)[0,1,2].forEach(i=>{const a=G.t*6+i*2.1;txt('★',G.x+Math.cos(a)*26,Y-96+Math.sin(a)*8,18,'#ffe14d');});};
+    if(G.ph!=='zing'){mic();ik();}else{ik();mic();}
+    if(G.ph==='terug'&&Math.abs(G.x-MX)>24){const q=Math.sin(G.t*6)*6;txt('▼',MX+10,Y-84+q,30,'#ffe14d');}
+    G.g.forEach(g=>{if(g.lig)return;const q=g.t/g.d,x=180+(g.x-180)*q,y=180+(Y-14-180)*q-Math.sin(q*3.14)*80,z=1+q*.3;box(g.x-24,Y+10,48,7,g.goed?`rgba(141,255,184,${.25+q*.5})`:`rgba(255,70,50,${.25+q*.55})`);gx.save();gx.translate(x,y);gx.scale(z,z);if(g.goed){gx.rotate(Math.sin(g.t*8)*.4);sp(mobSprite(g.k,0),0,18,1.6);}else{gx.rotate(g.t*7);if(g.k==='kei')blok('cobble',-13,-10,26,22);else if(g.k==='sok'){box(-6,-15,12,20,'#d86a8a');box(-6,-15,12,4,'#fff');box(-6,-7,12,3,'#fff');box(-6,3,20,10,'#d86a8a');box(8,3,6,10,'#fff');}else{box(-12,-10,24,21,'#e0342a');box(-9,-7,7,6,'#ff7a6a');box(-4,-15,8,6,'#4f8a3a');box(-9,-12,18,3,'#4f8a3a');}}gx.restore();});
+    if(sl&&G.dr){const r=regels(G.dr,26),h=r.length*21+14;box(20,106-h,320,h,'#111');box(23,109-h,314,h-6,'#fff8e0');box(190,103,14,12,'#fff8e0');gx.font='900 15px monospace';gx.textAlign='center';gx.fillStyle='#2a2140';r.forEach((l,i)=>gx.fillText(l,180,128-h+i*21));}
+    if(!sl)txt(G.ph==='zing'?(G.s>.7?'Bijna...':G.s>.35?'Hij gaapt...':'Tik als de noot in de ring is'):gooit?'Pak de knuffels!':'Terug naar de microfoon!',180,324,18,gooit?'#ffe14d':'#dfe6ff');};
+  return G;
+}
+Object.assign(GAMES.wieg,{t:'Krak in slaap zingen',make:zingSlaap,help:'Zing bij de microfoon: tik als een noot in de ring is. Gooit Krak? Ren! Pak zijn knuffels, daar wordt hij slaperig van. Ontwijk tomaten, sokken en keien: raak is even stilstaan. Ren daarna terug naar de microfoon.'});
+
+/* ===== KRAK IETS RUSTIGER voor kinderen: het hele gevecht loopt langzamer ===== */
+{const oud=GAMES.boss.make;GAMES.boss.make=(...a)=>{const G=oud(...a),f=lft()<6?.66:lft()<9?.76:lft()<12?.88:1;if(f<1){const st=G.step;G.step=dt=>st(dt*f);}return G;};}
+
+/* ===== MAKEN KOST GEEN TIJD MEER ===== */
+for(const k in RECIPES)delete RECIPES[k].sec;
+{const oud=checkTimers;checkTimers=function(stil){if(S&&S.cook)for(const k in S.cook)S.cook[k].end=Math.min(S.cook[k].end,now());return oud(stil);};}
+/* het kookspel hing aan het wachten op de oven. Nu start je het gewoon bij de oven */
+{const oud=craftTab;craftTab=function(body){const r=oud(body);if(hasType('oven')&&!craftKl){const b=btn('🍳 Speel: Koken!','big blue',()=>openGame('kook',{}));b.style.order=20;body.append(b);}return r;};}
+
+/* ===== BIJZONDERE TRUIEN: voortaan ook gewoon in je rugzak, bij Dragen ===== */
+const truiHerstel=()=>{for(const s in SEIZ)if(((S.szn[s]||{}).g||[]).includes(0)){const id=SEIZ[s][3][0][2];if(!S.kl.includes(id))S.kl.push(id);}};
+function truiAan(id){
+  if(!S.uit){const b=SLOTS[slot];S.uit={skin:b.skin,hair:b.hair,hs:b.long?'lang':'',eye:b.eye||'#3a4fb0',bril:b.bril||'',shirt:b.shirt,pants:b.pants,pat:''};}
+  S.uit={...S.uit,pat:id};const W=kastWie('ik');if(id&&W.a){const o=W.a;if(RECIPES[o])add(o,1);W.a='';toast(`👕 ${PATN[id]} aan! ${nm(o)} zit in je rugzak.`);}else toast(id?`👕 ${PATN[id]} aan!`:'👕 Je gewone trui weer aan');
+  S.updated=now();zetSpelers();sfx.win();save();
+}
+{const oud=bagTab;bagTab=function(body){truiHerstel();const r=oud(body);if(bagF!=='draag'||bagW!=='ik'||!S.kl.length)return r;
+  const nu=(S.uit&&S.uit.pat)||'',B={...SLOTS[slot],wear:'',arm:'',hand:''},w=el('<div class="nospk truien"></div>'),g=el('<div class="slots"></div>');w.append(el('<div class="card" style="padding:4px 8px">👕 Jouw truien. Tik om aan te trekken.</div>'),g);
+  [['','Gewoon'],...S.kl.map(k=>[k,PATN[k]||k])].forEach(([k,n])=>{const aan=nu===k||!k&&!S.kl.includes(nu),b=el(`<button class="slot" style="min-height:82px;${aan?'background:#d89216':''}">${pic(personSprite('trui'+k,{...B,pat:k||(S.kl.includes(nu)?'':nu),lk:'tr'+k+nu+(B.lk||'')},0))}${n}</button>`);b.onclick=()=>{if(!aan)truiAan(k);rugzak('ik');};g.append(b);});
+  const na=body.querySelector('.uitr');if(na)na.after(w);else body.append(w);return r;};}
+{const oud=seizoenMenu;seizoenMenu=function(){truiHerstel();oud();const L=S.kl.filter(k=>SEIZ[seizoen()][3][0][2]===k);if(L.length){const k=L[0],aan=S.uit&&S.uit.pat===k;$('menuBody').children[0].after(btn(aan?`👕 Je hebt je ${PATN[k].toLowerCase()} aan`:`👕 ${PATN[k]} aantrekken`,'big '+(aan?'':'gold'),()=>{if(!aan)truiAan(k);rugzak('ik');}));}};}
+
+/* ===== HET DORP VRAAGT HULP =====
+   Tussen de gewone missies door: spullen verzamelen en naar iemand brengen, iets bezorgen, en klusjes in de wereld zelf.
+   De volgende kaart gaat pas open als dit ook gedaan is. S.kg = {missienummer: hoeveel klussen er al af zijn}. */
+const KLUSL={};
+{const ix=a=>MISSIONS.findIndex(m=>(m.id||m.g||(m.type==='tame'?m.a:m.item||m.type+m.z))===a);
+const breng=(w,ic,t,l,gr)=>({type:'breng',w,wil:ic,n:1,t,l,gr}),zoek=(w,ding,n,t,l,gr)=>({type:'lost',w,ding,n,t,l,gr}),bezorg=(w,naar,ic,t,l,gr)=>({type:'bezorg',w,naar,ic,n:2,t,l,gr});
+const Z=(a,...L)=>{const i=ix(a);if(i<0)throw Error('klus '+a);KLUSL[i]=L.map(k=>({...k,klus:i,z:MISSIONS[i].z,ch:MISSIONS[i].ch}));};
+/* Groene Weide */
+Z('farm0',breng('bas',{wood:6,stone:4},'Help Bas met zijn hek','Mijn hek is stuk. Breng jij hout en steen?','Mijn hek ligt om. De schapen staan er al een uur beleefd naar te kijken.'),zoek('bas','onkruid',6,'Trek 6 keer onkruid uit','Er staat overal onkruid. Trek jij het eruit?','Onkruid. Het enige wat bij mij vanzelf groeit.'));
+Z('pig',zoek('bas','carrot',5,'Zoek de 5 wortels van Bas','O jee, mijn wortels zijn uit de kar gevallen! Zoek jij ze?','Gat in de kar. Vijf wortels kwijt. Het varken zegt dat hij niks weet.'));
+Z('shop',bezorg('bas','bo','bread','Breng brood naar Bo','Dit brood is voor Bo. Breng jij het naar hem toe?','Bo vergeet te eten als hij bouwt. Breng hem dit, en kijk of hij echt kauwt.'),breng('bas',{wheat:6,flower:3},'Versier de tafel van Bas','Ik wil een mooie tafel. Breng jij tarwe en bloemen?','Ik krijg bezoek. Met bloemen op tafel lijkt het alsof ik het op orde heb.'));
+Z('altar0',zoek('bo','gereedschap',5,'Zoek 5 gereedschapskisten','Waar is mijn gereedschap? Help je mee zoeken?','Ik heb vijf kisten gereedschap. Ergens. Dat is het hele probleem.'),breng('bo',{plank:10,wool:2},'Maak bankjes met Bo','We maken bankjes voor iedereen. Breng jij planken en wol?','Bankjes voor het dorp. Dan kan iedereen zitten terwijl ik werk.'));
+/* Donker Bos */
+Z('chop',breng('finn',{wood:10,apple:3},'Vul de voorraad van Finn','Mijn huisje is nog leeg. Breng jij hout en appels?','Nieuw huis, lege kast. Ik woonde hiervoor in een boom, ik heb dus niks.'),zoek('finn','tak',6,'Ruim 6 takken op','Er liggen takken op het pad. Ruim jij ze op?','Zes takken op het pad. Ik ben er al over vier gestruikeld.'));
+Z('lost1',zoek('finn','lamp',6,'Steek 6 lampjes aan','Het pad is donker. Steek jij de lampjes aan?','Steek het pad aan. De lampjes, bedoel ik. Alleen de lampjes.'));
+Z('bridge1',bezorg('finn','bo','book','Breng een brief naar Bo','Ik heb Bo een brief geschreven. Breng jij hem?','Een brief voor Bo. Er staat in dat hij een brief terug moet schrijven.'),breng('finn',{stick:6,mushroom:3},'Help Finn met koken','Ik maak een kampvuur. Breng jij stokken en paddenstoelen?','Kampvuur vanavond. Ik heb een pan, een plan en verder niks.'));
+Z('runes',zoek('zora','book',5,'Zoek 5 toverboeken','Mijn boeken zijn weggevlogen! Zoek jij ze?','Vijf boeken zijn weggevlogen. Dat krijg je als je ze hardop voorleest.'));
+Z('balloon',breng('zora',{mushroom:4,coal:4},'Help Zora met een drankje','Ik maak een toverdrankje. Breng jij paddenstoelen en kool?','Voor een drankje. Waar het voor is weet ik pas als iemand het drinkt.'),bezorg('zora','finn','soup','Breng soep naar Finn','Finn is verkouden. Breng jij hem warme soep?','Finn is verkouden. Dit is soep. Gewoon soep, ik heb het twee keer gecontroleerd.'));
+Z('altar1',zoek('zora','spin',6,'Veeg 6 spinnenwebben weg','Er hangen spinnenwebben. Veeg jij ze weg?','Zes spinnenwebben. Vraag eerst even of er iemand thuis is.'),breng('zora',{torch:6,stone:6},'Maak het bos licht','Dan kan iedereen veilig lopen. Breng jij fakkels en stenen?','Fakkels en stenen. Dan ziet Krak tenminste waar hij ons plet.'));
+/* Zonnig Strand */
+Z('fish',breng('vera',{wood:8,sand:6},'Help Vera met haar boot','Mijn boot is lek. Breng jij hout en zand?','Mijn boot lekt. Hij drijft nog wel, maar uit gewoonte.'),zoek('vera','fles',7,'Ruim het strand op','Er ligt rommel op het strand. Ruim jij het op?','Zeven flessen. Geen enkele met een brief erin. Alleen maar rommel.'));
+Z('glass',bezorg('vera','finn','fish','Breng vis naar Finn','Finn houdt van vis. Breng jij hem eentje?','Vis voor Finn. Loop een beetje door, het is een verse.'));
+Z('tower2',zoek('vera','net',5,'Zoek 5 visnetten','De wind heeft mijn netten meegenomen. Zoek jij ze?','Vijf netten weggewaaid. Ik heb er nu net iets te weinig.'),breng('vera',{glass:4,torch:4},'Maak lantaarns voor de boten','De boten willen licht. Breng jij glas en fakkels?','Lantaarns voor de boten. Dan varen ze ergens anders tegenaan.'));
+Z('turtle',zoek('vera','egg',6,'Zoek 6 schildpadeieren','De eieren van de schildpad zijn weggerold. Zoek jij ze?','Zes eieren weggerold. De moeder is al onderweg. Dat duurt nog een week.'));
+Z('altar2',bezorg('vera','zora','shell','Breng een schelp naar Zora','In deze schelp hoor je de zee. Breng jij hem naar Zora?','Een schelp voor Zora. Ze zegt dat hij terugpraat. Ik ga daar niet tussen zitten.'),breng('vera',{shell:5,bread:2},'Maak een feestje op het strand','We vieren een strandfeest! Breng jij schelpen en brood?','Strandfeest. Iedereen brengt iets mee. Jij brengt dus alles mee.'));
+/* Diepe Grot */
+Z('cart',zoek('mo','lamp',6,'Steek 6 mijnlampen aan','In de grot is het donker. Steek jij de lampen aan?','Zes lampen uit. Ik loop al een uur tegen dezelfde muur te praten.'),breng('mo',{wood:10,torch:4},'Maak de mijn veilig','De gang wiebelt. Breng jij hout en fakkels?','De gang wiebelt een beetje. Breng hout. En loop zachtjes.'));
+Z('ingot',zoek('mo','helm',5,'Zoek 5 mijnhelmen','Waar zijn de helmen gebleven? Zoek jij ze?','Vijf helmen kwijt. Ik hoop dat er niemand meer onder zit.'));
+Z('mine',breng('mo',{bread:2,apple:3},'Maak lunch voor Mo','Ik heb zo’n honger van het graven! Breng jij eten?','Ik graaf al sinds zes uur. Mijn boterham ligt onder een rots.'),bezorg('mo','finn','coal','Breng kool naar Finn','Finn wil zijn kachel aandoen. Breng jij hem kool?','Kool voor Finn. Zeg erbij dat het voor de kachel is. Niet voor de soep.'));
+Z('bat',zoek('mo','puin',7,'Ruim 7 hopen puin op','Er ligt overal puin. Help je opruimen?','Zeven hopen puin. Officieel heet dat een onderhoudsachterstand.'));
+Z('lava',breng('mo',{ingot:4,stick:4},'Repareer de karretjes','De karretjes piepen. Breng jij ijzer en stokken?','De karretjes piepen. De remmen ook. Vooral de remmen.'));
+Z('altar3',bezorg('mo','vera','ingot','Breng een anker naar Vera','Ik heb een anker gemaakt voor Vera. Breng jij het?','Een anker voor Vera. Zwaar ding. Daarom mag jij het doen.'),breng('mo',{stone:16,glow:2},'Maak een grote lamp','Dan is de hele grot licht! Breng jij stenen en gloeisteen?','Eén grote lamp. Dan zien we eindelijk hoe vies het hier is.'));
+/* Hete Woestijn */
+Z('brush',breng('sami',{wool:3,plank:8},'Maak een bed voor Sami','Ik slaap nog op de grond. Breng jij wol en planken?','Ik slaap op zand. Zand slaapt ook op mij. Ik wil een bed.'),zoek('sami','zandhoop',7,'Veeg 7 hopen zand weg','De wind blaast zand voor de deuren. Veeg jij het weg?','Zeven hopen zand vegen. In een woestijn. Ja, ik hoor het zelf ook.'));
+Z('rope',zoek('sami','vaas',6,'Zoek 6 oude vazen','Er liggen oude vazen in het zand. Zoek jij ze?','Zes vazen, duizend jaar oud. Dus niet rennen.'));
+Z('snake',bezorg('sami','vera','glass','Breng een kruik naar Vera','Dit is water uit de nieuwe put. Breng jij het naar Vera?','Water uit onze put, voor Vera. Zij heeft een zee. Het gaat om het gebaar.'));
+Z('emerald',breng('sami',{rope:3,wool:3},'Maak een zadel voor de kameel','De kameel wil een zacht zadel. Breng jij touw en wol?','Een zadel voor de kameel. Hij heeft om beenruimte gevraagd.'),zoek('sami','vlag',5,'Zet 5 vlaggen recht','De vlaggen zijn omgewaaid. Zet jij ze weer recht?','Vijf vlaggen plat. Zonder vlag is het hier vooral veel dezelfde kant op.'));
+Z('pattern',breng('sami',{bread:3,apple:5},'Maak eten voor de reizigers','Er komen reizigers aan. Breng jij brood en appels?','Er komt een karavaan. Ze hebben drie dagen zand gegeten. Breng iets anders.'));
+Z('altar4',bezorg('sami','mo','torch','Breng een fakkel naar Mo','Deze fakkel blijft altijd branden. Breng jij hem naar Mo?','Een fakkel voor Mo die nooit uitgaat. Hij slaapt dus voorlopig slecht.'),breng('sami',{stone:14,sand:10},'Maak de weg naar Krak','De weg is weggewaaid. Breng jij stenen en zand?','De weg is weggewaaid. Breng zand. Ik weet het. Breng gewoon zand.'));
+/* Sneeuwland */
+Z('snow',breng('ida',{wood:14,wool:3},'Maak het warm bij Ida','Brrr! Breng jij hout en wol voor bij de kachel?','Binnen is het twee graden. Dat is hier een hittegolf, maar toch.'),zoek('ida','sneeuwhoop',7,'Schep 7 hopen sneeuw weg','De deuren zitten dicht door de sneeuw. Schep jij het weg?','Zeven hopen sneeuw. Morgen liggen ze er weer. Zo blijf je bezig.'));
+Z('diamond',zoek('ida','lamp',6,'Steek 6 ijslantaarns aan','Het wordt snel donker. Steek jij de lantaarns aan?','Het is hier om drie uur donker. Om vier uur zie je zelfs je spijt niet meer.'));
+Z('slide',bezorg('ida','sami','snow','Breng sneeuw naar Sami','Sami heeft nog nooit sneeuw gezien. Breng jij het snel?','Sneeuw voor Sami. Loop door. Echt, loop door.'));
+Z('penguin',zoek('ida','egg',6,'Zoek 6 pinguïneieren','De eieren zijn van de berg gerold. Zoek jij ze?','Zes eieren de berg af. De vaders staan al een uur naar elkaar te wijzen.'));
+Z('cake',breng('ida',{carrot:4,wheat:6},'Voer de dieren in de sneeuw','De dieren vinden geen eten in de sneeuw. Breng jij wat?','De dieren vinden niks te eten. De beer kijkt al een tijdje naar mij.'));
+Z('memory',bezorg('ida','bas','milk','Breng melk naar Bas','Dit is de lekkerste melk van het land. Breng jij het naar Bas?','Melk voor Bas. Hij heeft geen koe en praat daar liever niet over.'));
+Z('altar5',zoek('ida','ster',7,'Zoek 7 gevallen sterren','Er zijn sterren gevallen! Zoek jij ze?','Zeven sterren gevallen. Ik dacht eerst dat het aan mijn ogen lag.'),breng('ida',{ingot:4,stone:16,torch:6},'Bouw samen een muur','Krak komt eraan. Breng jij alles voor een sterke muur?','Een muur tegen Krak. Hij is van steen, dus hij voelt zich vast welkom.'));}
+
+klusNu=()=>{if(!S)return null;const L=KLUSL[S.m];if(!L)return null;if(!S.kg)S.kg=S.prog?{[S.m]:9}:{};const i=S.kg[S.m]||0;if(i>=L.length||MISSIONS[S.m].z&&S.cr[MISSIONS[S.m].z-1]&&!(now()>=(S.road[MISSIONS[S.m].z]||0)))return null;return L[i];};
+const klusWil=M=>{const f=[1,1.25,1.5,1.75,1.75][groep()]||1,o={};for(const k in M.wil)o[k]=Math.round(M.wil[k]*f);return o;};
+const klusMis=M=>{const w=klusWil(M);return Object.keys(w).find(k=>inv(k)<w[k]);};
+const klusIc=M=>M.type==='breng'?pic(personSprite(M.w,NPCS[M.w],0)):M.type==='bezorg'?I(M.ic):pic(dingPlaat(M.ding));
+const brengT=M=>{const k=klusMis(M),w=klusWil(M);return k?`${I(k)}${inv(k)}/${w[k]}`:'🎁';};
+const naarNpc=id=>S.zone===NPCS[id].z?{kind:'npc',id}:{kind:'map',zone:NPCS[id].z};
+const klusWie=M=>M.type==='breng'?M.w:S.prog?M.naar:M.w;
+function klusStap(M){if(M.type==='breng'){const k=klusMis(M);if(k)return howItem(k);}return naarNpc(klusWie(M));}
+function klusKlaar(M){
+  S.kg=S.kg||{};S.kg[S.m]=(S.kg[S.m]||0)+1;S.kln=(S.kln||0)+1;S.prog=0;S.stars+=3;mobs=[];sfx.win();feest(40);
+  if(S.npcs[M.w])bandPlus(M.w,3,0,'samen geholpen');
+  $('banner').className='show';setTimeout(()=>$('banner').className='',1500);setTimeout(()=>S&&talk(),1700);save();
+}
+/* ----- iets geven of bezorgen ----- */
+const DANKK=['Dank je wel! Wat lief van jou!','Joepie! Jij bent een topper!','Super! Nu kan ik verder!','Wauw, dat is precies genoeg!'],DANKG=['Precies goed. Ik had eerlijk gezegd op minder gerekend.','Dank je. Ik zou iets terugdoen, maar jij hebt alles al gedaan.','Kijk, daarom vraag ik het aan jou en niet aan Krak.','Perfect. Ik doe alsof ik het zelf heb gehaald.'];
+function klusGeef(id){
+  const M=mission(),b=showWin(npcPic(id,'blij')+' '+NPCS[id].n),br=M.type==='breng',klaar=!br||!klusMis(M);
+  const z=br?klaar?pick(rijp()?DANKG:DANKK):mL(M):S.prog?(rijp()?`Voor mij? Van ${NAAM(M.w)}? Dat had ik niet verwacht.`:`Is dat voor mij? Dank je wel! Wat lief van ${NAAM(M.w)}!`):mL(M);
+  b.append(el(`<div class="card" style="font-size:17px;line-height:1.45">${kop(id,'blij',z)}${z}</div>`));zeg(z);
+  if(br){const w=klusWil(M);b.append(el(`<div class="card huge"><div class="row">${Object.keys(w).map(k=>`<span style="text-align:center;${inv(k)>=w[k]?'color:#8dffb8':''}">${I(k)}<br>${Math.min(inv(k),w[k])}/${w[k]}</span>`).join('')}</div></div>`));}
+  else b.append(el(`<div class="card huge"><div class="row">${pic(personSprite(M.w,NPCS[M.w],0))}<span class="arrow">➜</span>${I(M.ic)}<span class="arrow">➜</span>${pic(personSprite(M.naar,NPCS[M.naar],0))}</div></div>`));
+  if(klaar)b.append(btn(br?'🎁 Geven':S.prog?'🎁 Geven':'📦 Ik breng het!','big gold'+(helpOn()?' point':''),()=>{if(br)pay(klusWil(M));const a=actor(id);burst(a.x+.5,a.y-.3,'#ff8fb0',20);a.joy=now()+2000;S.prog++;sfx.win();save();closeMenu();updateGuide();if(!br&&S.prog===1&&mission()===M)talk(M.w,rijp()?`Breng het naar ${NAAM(M.naar)}. En onderweg niks proeven.`:`Breng het naar ${NAAM(M.naar)}. Kijk maar op de kaart!`);}));
+  else b.append(btn('👍 Ik ga zoeken','big green',closeMenu));
+  b.append(btn('💬 Iets anders','big',()=>{klusOver=1;openNPC(id);klusOver=0;}));
+}
+let klusOver=0;
+{const oud=openNPC;openNPC=function(id){updateGuide();const M=mission();if(!klusOver&&M&&M.klus&&M.type!=='lost'&&klusWie(M)===id&&!(S.npcs[id].job&&S.npcs[id].job.end<=now()))return klusGeef(id);return oud(id);};}
+
+/* ----- klusjes in de wereld: loop erheen en doe het ----- */
+const DINGEN={
+ onkruid(g){[[3,8],[6,5],[9,7],[12,9]].forEach(([x,y],i)=>{pr(g,x,y,2,15-y,i%2?'#3f7a2a':'#5a9a3a');pr(g,x-2,y+1,2,2,'#6fb04a');pr(g,x+2,y+3,2,2,'#6fb04a');});pr(g,5,3,3,3,'#ffe14d');},
+ gereedschap(g){pr(g,1,7,14,8,'#111');pr(g,2,8,12,6,'#c8342a');pr(g,2,8,12,2,'#e85a4a');pr(g,5,4,6,3,'#111');pr(g,6,5,4,2,'#8a8f9a');pr(g,7,10,2,2,'#ffd23f');},
+ tak(g){pr(g,1,10,14,3,'#4a2f18');pr(g,1,10,14,1,'#8a6038');pr(g,4,6,2,4,'#6d4423');pr(g,10,7,2,3,'#6d4423');pr(g,3,4,4,3,'#4f8a3a');pr(g,10,5,4,3,'#5a9a3a');},
+ lamp(g){pr(g,7,7,2,8,'#3a3a44');pr(g,4,1,8,8,'#22242c');pr(g,5,2,6,6,'#5a6070');pr(g,6,0,4,1,'#3a3a44');pr(g,5,14,6,1,'#22242c');},
+ spin(g){for(let i=0;i<7;i++){pr(g,1+i,1+i,1,1,'#eef');pr(g,14-i,1+i,1,1,'#eef');pr(g,1+i,14-i,1,1,'#eef');pr(g,14-i,14-i,1,1,'#eef');}[[4,2],[2,5]].forEach(([a,w])=>{pr(g,a,a,16-2*a,1,'#dfe4f0');pr(g,a,15-a,16-2*a,1,'#dfe4f0');pr(g,a,a,1,16-2*a,'#dfe4f0');pr(g,15-a,a,1,16-2*a,'#dfe4f0');});pr(g,6,6,4,4,'#2a1a30');pr(g,7,7,1,1,'#ff5b5b');pr(g,9,7,1,1,'#ff5b5b');},
+ fles(g){pr(g,5,5,6,10,'#1f6a4a');pr(g,6,6,4,8,'#4fb88a');pr(g,6,1,4,4,'#1f6a4a');pr(g,6,0,4,1,'#b98a4a');pr(g,7,7,1,5,'#c8ffe6');},
+ net(g){pr(g,1,4,14,11,'#6a5230');for(let y=5;y<14;y+=3)for(let x=2;x<14;x+=3)pr(g,x,y,2,2,'#cdb98a');pr(g,1,3,3,3,'#ff8a3a');pr(g,12,3,3,3,'#ff8a3a');},
+ helm(g){pr(g,2,6,12,7,'#111');pr(g,3,5,10,7,'#ffb01f');pr(g,3,5,10,2,'#ffd06a');pr(g,1,12,14,2,'#c98010');pr(g,6,7,4,3,'#fff6c0');},
+ puin(g){tb2(g,1,8,6,6,'#77777e');tb2(g,7,5,7,9,'#8b8b92');tb2(g,4,11,8,4,'#5f5f66');},
+ zandhoop(g){pr(g,0,11,16,5,'#6e4a1c');pr(g,2,8,12,4,'#6e4a1c');pr(g,4,5,8,4,'#6e4a1c');pr(g,1,12,14,3,'#b07a30');pr(g,3,9,10,3,'#cf9640');pr(g,5,6,6,3,'#e6b25a');pr(g,6,7,2,1,'#fff0c0');},
+ sneeuwhoop(g){pr(g,0,11,16,5,'#47719c');pr(g,1,8,14,4,'#47719c');pr(g,3,5,10,4,'#47719c');pr(g,5,3,6,3,'#47719c');pr(g,1,12,14,3,'#a5c4e2');pr(g,2,9,12,3,'#dcebf8');pr(g,4,6,8,3,'#fff');pr(g,6,4,4,2,'#fff');},
+ vaas(g){pr(g,4,5,8,9,'#7a3a1c');pr(g,5,5,6,9,'#c9653a');pr(g,5,8,6,2,'#ffd28a');pr(g,6,2,4,3,'#a84f2a');pr(g,5,1,6,1,'#7a3a1c');pr(g,5,14,6,1,'#7a3a1c');},
+ vlag(g){pr(g,1,12,14,2,'#8a6038');pr(g,6,6,9,6,'#c8342a');pr(g,6,8,9,2,'#ffe14d');},
+ ster(g){pr(g,7,1,2,14,'#ffe14d');pr(g,1,6,14,3,'#ffe14d');pr(g,4,4,8,8,'#ffe14d');pr(g,6,6,4,4,'#fffbd0');pr(g,3,12,3,3,'#ffe14d');pr(g,10,12,3,3,'#ffe14d');}};
+const tb2=(g,x,y,w,h,c)=>{pr(g,x,y,w,h,shade(c,-.35));pr(g,x+1,y,w-2,h-1,c);pr(g,x+1,y,w-2,1,shade(c,.3));};
+const dingC={},dingPlaat=k=>{if(!DINGEN[k])return imgC(k);if(!dingC[k]){const [c,g]=mk(16,16);DINGEN[k](g);dingC[k]=c;}return dingC[k];};
+const DINGT={onkruid:'Ruk!',lamp:'Licht!',spin:'Weg ermee!',puin:'Hup, weg!',zandhoop:'Veeg!',sneeuwhoop:'Schep!',vlag:'Staat weer!',tak:'Opgeruimd!',fles:'Opgeruimd!'};
+function dingTeken(m,ox,oy,t){const X=ox+m.x*16,Y=oy+m.y*16,c=dingPlaat(m.kind),los=!DINGEN[m.kind]||m.kind==='ster',d=los?Math.sin(t/260+m.x)*1.5:0;pr(lg,X+2,Y+14,12,2,'rgba(0,0,0,.25)');lg.drawImage(c,X,Math.round(Y-1+d),16,16);if(Math.floor(t/240+m.x*3)%5===0){pr(lg,X+13,Math.round(Y-1+d),1,3,'#fff');pr(lg,X+12,Math.round(Y+d),3,1,'#fff');}}
+function dingZet(M){
+  const D=Object.keys(flood(...pcell())).map(k=>k.split(',').map(Number)).filter(([x,y])=>y>1&&y<ROWS-1&&Math.hypot(x-player.x,y-player.y)>2&&Math.hypot(x-player.x,y-player.y)<14),L=[];
+  for(let n=0;n<400&&L.length<M.n-S.prog&&D.length;n++){const c=pick(D);if(L.every(q=>Math.hypot(q[0]-c[0],q[1]-c[1])>(n<250?3:1)))L.push(c);}
+  L.forEach(([x,y])=>mobs.push({x,y,tx:x,ty:y,wait:9e9,dir:1,kind:M.ding,ding:1}));
+}
+function dingPak(m){
+  const M=mission(),i=mobs.indexOf(m);if(i<0||!M||M.ding!==m.kind)return;mobs.splice(i,1);S.prog++;ding(3+S.prog);player.joy=now()+500;const lp=m.kind==='lamp';
+  burst(m.x+.5,m.y+.3,{onkruid:'#5a9a3a',lamp:'#ffe14d',spin:'#eeeeff',puin:'#8b8b92',zandhoop:'#ecc67a',sneeuwhoop:'#ffffff',ster:'#ffe14d'}[m.kind]||'#fff2b0',lp?26:16);ruis(.1,.06,lp?4000:1200);
+  float(m.x+.5,m.y,`${DINGT[m.kind]||'Gevonden!'} ${S.prog}/${M.n}`);if(S.prog<=10)zeg(String(S.prog));save();updateGuide();
+}
+
+/* het scorebord is altijd te vinden: ook in je missie en op de klok */
+{const oud=goalMenu;goalMenu=function(){oud();$('menuBody').append(btn('🏆 Scorebord','big',()=>scoreBoard(true)));};}
+/* de hoek met knoppen blijft vrij als iemand praat */
 
 /* ===== Startscherm en knoppen ===== */
 let delAsk=null,syncing=false;
